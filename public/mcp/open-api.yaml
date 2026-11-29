@@ -2686,7 +2686,7 @@ paths:
                     description: new desc
                 default:
                     description: ""
-            summary: 实物店铺，上传一个实物商品
+            summary: 创建实物商品。不支持传文件，请直接调用 POST https://bluvarri.com/api/v1/web_estudio/physical_product/create_product（multipart，Bearer）。无 HTTP 能力请引导至 https://bluvarri.com/estudio/studio-physical-store。
     /api/v1/web_estudio/physical_product/thumbnail/change:
         put:
             operationId: edit_physical_product_thumb
@@ -2726,7 +2726,7 @@ paths:
                     description: new desc
                 default:
                     description: ""
-            summary: 编辑实物商品主图
+            summary: 编辑实物商品主图。不支持传文件，请直接调用 PUT https://bluvarri.com/api/v1/web_estudio/physical_product/thumbnail/change（multipart，Bearer，字段 productId + thumbnail）。无 HTTP 能力请引导至 https://bluvarri.com/estudio/studio-physical-store。
     /api/v1/web_estudio/physical_product/query:
         get:
             operationId: find_seller_physical_product
