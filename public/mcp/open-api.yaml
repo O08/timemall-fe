@@ -2627,6 +2627,330 @@ paths:
                 default:
                     description: ""
             summary: 商家、买家查询实物商品订单配送（物流）信息
-
-
-
+    /api/v1/web_estudio/physical_product/create_product:
+        post:
+            operationId: create_physical_product
+            requestBody:
+                required: true
+                content:
+                    multipart/form-data:
+                        schema:
+                            type: object
+                            required:
+                                - productName
+                                - productCode
+                                - price
+                                - inventory
+                                - warmReminder
+                                - thumbnail
+                                - productDesc
+                            properties:
+                                productName:
+                                    type: string
+                                    description: 商品名称，最多32字符
+                                productCode:
+                                    type: string
+                                    description: 商品编码，最多32字符，不要重复即可
+                                price:
+                                    type: number
+                                    description: 售价
+                                inventory:
+                                    type: integer
+                                    description: 库存，0或正整数
+                                warmReminder:
+                                    type: string
+                                    description: 温馨提示，最多200字符
+                                thumbnail:
+                                    type: string
+                                    format: binary
+                                    description: 主图，图片必须至少为 99 x 99 像素，单边长度不能超过4096像素，且总像素不能超过9437184
+                                productDesc:
+                                    type: string
+                                    description: 商品详情，最多500字符
+                        encoding:
+                            thumbnail:
+                                contentType: image/png, image/jpeg
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    code:
+                                        description: 状态码：200表示成功
+                                        type: integer
+                                    message:
+                                        description: 状态说明：成功为 Success
+                                        type: string
+                                type: object
+                    description: new desc
+                default:
+                    description: ""
+            summary: 实物店铺，上传一个实物商品
+    /api/v1/web_estudio/physical_product/thumbnail/change:
+        put:
+            operationId: edit_physical_product_thumb
+            requestBody:
+                required: true
+                content:
+                    multipart/form-data:
+                        schema:
+                            type: object
+                            required:
+                                - productId
+                                - thumbnail
+                            properties:
+                                productId:
+                                    type: string
+                                    description: 商品Id
+                                thumbnail:
+                                    type: string
+                                    format: binary
+                                    description: 主图
+                        encoding:
+                            thumbnail:
+                                contentType: image/png, image/jpeg
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    code:
+                                        description: 状态码：200表示成功
+                                        type: integer
+                                    message:
+                                        description: 状态说明：成功为 Success
+                                        type: string
+                                type: object
+                    description: new desc
+                default:
+                    description: ""
+            summary: 编辑实物商品主图
+    /api/v1/web_estudio/physical_product/query:
+        get:
+            operationId: find_seller_physical_product
+            parameters:
+                - description: 查询关键词
+                  in: query
+                  name: q
+                  schema:
+                    type: string
+                - description: 商品状态，1-草稿；2-售卖中；3-已下架；
+                  in: query
+                  name: status
+                  schema:
+                    type: string
+                - description: 每页返回的商品数量
+                  in: query
+                  name: size
+                  required: true
+                  schema:
+                    default: 10
+                    type: integer
+                - description: 当前分页页码
+                  in: query
+                  name: current
+                  required: true
+                  schema:
+                    default: 1
+                    type: integer
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    code:
+                                        description: 状态码：200表示查询成功
+                                        type: integer
+                                    message:
+                                        description: 状态说明：成功为 Success
+                                        type: string
+                                    product:
+                                        description: 实物商品列表
+                                        properties:
+                                            current:
+                                                description: 当前分页页码
+                                                type: integer
+                                            pages:
+                                                description: 数据总共有多少页
+                                                type: integer
+                                            records:
+                                                items:
+                                                    properties:
+                                                        createAt:
+                                                            description: 创建日期
+                                                            type: string
+                                                        inventory:
+                                                            description: 库存
+                                                            type: string
+                                                        price:
+                                                            description: 售价
+                                                            type: string
+                                                        productCode:
+                                                            description: 商品编码
+                                                            type: string
+                                                        productDesc:
+                                                            description: 商品详情
+                                                            type: string
+                                                        productId:
+                                                            description: 商品Id
+                                                            type: string
+                                                        productName:
+                                                            description: 商品名称
+                                                            type: string
+                                                        soldOrders:
+                                                            description: 销量
+                                                            type: string
+                                                        status:
+                                                            description: 商品状态，1-草稿；2-售卖中；3-已下架；
+                                                            type: string
+                                                        thumbnail:
+                                                            description: 主图
+                                                            type: string
+                                                        warmReminder:
+                                                            description: 温馨提示
+                                                            type: string
+                                                    type: object
+                                                    additionalProperties: true
+                                                type: [array, "null"]
+                                            size:
+                                                description: 每页返回的记录数量
+                                                type: integer
+                                            total:
+                                                description: 总共有多少记录
+                                                type: integer
+                                        type: object
+                                type: object
+                    description: new desc
+                default:
+                    description: ""
+            summary: 商家查询实物店铺的商品数据
+    /api/v1/web_estudio/physical_product/edit:
+        put:
+            operationId: edit_physical_product
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                inventory:
+                                    description: 库存，0或者正整数
+                                    type: integer
+                                price:
+                                    description: 售价
+                                    type: number
+                                productCode:
+                                    description: 商品编码，最多32字符
+                                    type: string
+                                productDesc:
+                                    description: 商品详情，最多500字符
+                                    type: string
+                                productId:
+                                    description: 商品Id
+                                    type: string
+                                productName:
+                                    description: 商品名称，最多32字符
+                                    type: string
+                                warmReminder:
+                                    description: 温馨提示（退换、使用或保养等注意事项），最多200字符
+                                    type: string
+                            required:
+                                - productId
+                                - productDesc
+                                - productName
+                                - warmReminder
+                                - productCode
+                                - price
+                                - inventory
+                            type: object
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    code:
+                                        description: 状态码：200表示操作成功
+                                        type: integer
+                                    message:
+                                        description: 状态说明：成功为 Success
+                                        type: string
+                                type: object
+                    description: new desc
+                default:
+                    description: ""
+            summary: 商家编辑实物商品信息，如果商品状态为售卖状态，需要下架商品后再编辑
+    /api/v1/web_estudio/physical_product/{product_id}/remove:
+        delete:
+            operationId: del_physical_product
+            parameters:
+                - description: 商品Id
+                  in: path
+                  name: product_id
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    code:
+                                        description: 状态码：200表示成功
+                                        type: integer
+                                    message:
+                                        description: 状态说明：成功为 Success
+                                        type: string
+                                type: object
+                    description: new desc
+                default:
+                    description: ""
+            summary: 商家删除实物商品，仅支持草稿状态的商品
+    /api/v1/web_estudio/physical_product/change_status:
+        put:
+            operationId: change_physical_product_status
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                productId:
+                                    description: 商品Id
+                                    type: string
+                                status:
+                                    description: 商品状态，2-上架；3-下架；
+                                    type: string
+                            required:
+                                - productId
+                                - status
+                            type: object
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    code:
+                                        description: 状态码：200表示成功
+                                        type: integer
+                                    message:
+                                        description: 状态说明：成功为 Success
+                                        type: string
+                                type: object
+                    description: new desc
+                default:
+                    description: ""
+            summary: 上架或者下架实物商品
