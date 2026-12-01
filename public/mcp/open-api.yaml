@@ -2726,7 +2726,7 @@ paths:
                     description: new desc
                 default:
                     description: ""
-            summary: 编辑实物商品主图。当前工具不支持通过 MCP 直接代理调用，执行前必须先调用 issue_temp_token 获取一次性临时令牌，随后严格参照当前工具的参数定义（inputSchema），使用原生 HTTP 能力调用业务API PUT https://bluvarri.com/api/v1/web_estudio/physical_product/thumbnail/change（multipart，Bearer）。无 HTTP 能力请引导至 https://bluvarri.com/estudio/studio-physical-store。
+            summary: 编辑实物商品主图。当前工具不支持通过 MCP 直接代理调用，执行前必须先调用 issue_temp_token 获取一次性临时令牌，随后严格参照当前工具的参数定义（inputSchema），使用原生 HTTP 能力调用业务API PUT https://bluvarri.com/api/v1/web_estudio/physical_product/thumbnail/change（multipart，Bearer）。无 HTTP 能力请引导至 https://bluvarri.com/estudio/studio-physical-store。注意：接口采用固定 URL 设计，调用成功后商品主图的 URL 保持不变图片内容在同一 OSS 对象上原地覆盖。请勿以 thumbnail 字段是否变化来判断执行结果，应直接以返回 code=200 为准；
     /api/v1/web_estudio/physical_product/query:
         get:
             operationId: find_seller_physical_product
