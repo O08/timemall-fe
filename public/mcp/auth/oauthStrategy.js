@@ -98,9 +98,10 @@ export function createMcpOAuthRouter() {
       token_endpoint: `${oauthPrefix}/token`,
       registration_endpoint: `${oauthPrefix}/register`,
       response_types_supported: ['code'],
-      grant_types_supported: ['authorization_code'],
+      grant_types_supported: ['authorization_code', 'refresh_token'],
       token_endpoint_auth_methods_supported: ['none'],
-      code_challenge_methods_supported: ['S256']
+      code_challenge_methods_supported: ['S256'],
+      scopes_supported: ['mcp:tools', 'offline_access']
     });
   });
 
@@ -111,8 +112,9 @@ export function createMcpOAuthRouter() {
       client_id: clientId,
       client_name: req.body?.client_name || 'MCP Client',
       redirect_uris: req.body?.redirect_uris || [],
-      grant_types: ['authorization_code'],
+      grant_types: ['authorization_code', 'refresh_token'],
       response_types: ['code'],
+      scope: 'mcp:tools offline_access',
       token_endpoint_auth_method: 'none'
     });
   });
@@ -121,8 +123,24 @@ export function createMcpOAuthRouter() {
   router.get('/mcp-gateway/oauth/authorize', async (req, res) => {
     try {
       const { redirect_uri, state, code_challenge, code_challenge_method } = req.query;
-      if (!redirect_uri || !isSafeRedirectUri(redirect_uri)) {
+
+      if (typeof redirect_uri !== 'string' || !redirect_uri || !isSafeRedirectUri(redirect_uri)) {
         return res.status(400).send('Invalid redirect_uri parameter');
+      }
+
+      const redirectWithError = (errorCode, description) => {
+        const errorUrl = new URL(redirect_uri);
+        errorUrl.searchParams.set('error', errorCode);
+        errorUrl.searchParams.set('error_description', description);
+        if (state) {
+          errorUrl.searchParams.set('state', state);
+        }
+        return res.redirect(errorUrl.toString());
+      };
+  
+      // redirect_uri 已确认合法，后续参数校验失败一律重定向通知客户端
+      if ( typeof code_challenge !== 'string' || !code_challenge || code_challenge_method !== 'S256') {
+        return redirectWithError('invalid_request', 'PKCE S256 code_challenge is required');
       }
 
       const originUrl = getOriginUrl(req);
@@ -176,56 +194,74 @@ export function createMcpOAuthRouter() {
     }
   });
 
-  // 换取 Token 代理：后端获取 code 校验 PKCE -> 调用 exchangeToken
-  router.post('/mcp-gateway/oauth/token', express.urlencoded({ extended: true }), express.json(), async (req, res) => {
-    const { grant_type, code, code_verifier } = req.body;
-    const originUrl = getOriginUrl(req);
+  // PKCE 校验辅助函数（强制要求 S256）
+  function verifyPkce(session, codeVerifier = '') {
+    if (!session.code_challenge || !codeVerifier) return false;
+    const expected = crypto.createHash('sha256').update(codeVerifier).digest('base64url');
+    return expected === session.code_challenge;
+  }
 
-    if (grant_type !== 'authorization_code' || !code) {
-      return res.status(400).json({ error: 'unsupported_grant_type' });
-    }
+  //  oauth2 grant_type 策略构建授权请求参数
+  const GRANT_PARAM_BUILDERS = {
+    async authorization_code({ code, code_verifier }, originUrl) {
+      if (!code) throw { code: 'invalid_request', desc: 'Missing code' };
 
-    try {
       const session = await consumeOAuthState(originUrl, `code:${code}`);
-      if (!session) {
-        return res.status(400).json({ error: 'invalid_grant', error_description: 'Code invalid or expired' });
+      if (!session || !verifyPkce(session, code_verifier)) {
+        throw { code: 'invalid_grant', desc: 'Code or PKCE invalid' };
       }
 
-      // PKCE 校验
-      if (session.code_challenge && session.code_challenge_method === 'S256') {
-        const expectedChallenge = crypto
-          .createHash('sha256')
-          .update(code_verifier || '')
-          .digest('base64url');
-        if (expectedChallenge !== session.code_challenge) {
-          return res.status(400).json({ error: 'invalid_grant', error_description: 'PKCE verification failed' });
-        }
-      }
+      return { grant_type: 'authorization_code', code };
+    },
 
-      // 调用 后端 Token 接口
-      const formParams = new URLSearchParams();
-      formParams.append('code', code);
+    async refresh_token({ refresh_token }) {
+      if (!refresh_token) throw { code: 'invalid_request', desc: 'Missing refresh_token' };
 
-      const upstreamRes = await fetch(`${originUrl}/api/v1/web_mall/oauth/token`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: formParams.toString()
-      });
-
-      const tokenData = await upstreamRes.json();
-      if (!upstreamRes.ok) {
-        return res.status(400).json({
-          error: 'invalid_grant',
-          error_description: tokenData.message || 'Failed to exchange code'
-        });
-      }
-
-      return res.status(200).json(tokenData);
-    } catch (err) {
-      console.error('[MCP OAuth] /mcp-gateway/oauth/token 异常:', err);
-      return res.status(500).json({ error: 'server_error' });
+      return { grant_type: 'refresh_token', refresh_token };
     }
-  });
+  };
+
+  router.post( '/mcp-gateway/oauth/token', express.urlencoded({ extended: true }), express.json(), async (req, res) => {
+
+      const { grant_type } = req.body || {};
+     
+      const buildParams = Object.hasOwn(GRANT_PARAM_BUILDERS, grant_type) ? GRANT_PARAM_BUILDERS[grant_type] : null;
+          
+      if (!buildParams) {
+        return res.status(400).json({ error: 'unsupported_grant_type' });
+      }
+
+      try {
+        const originUrl = getOriginUrl(req);
+        const params = await buildParams(req.body, originUrl);
+
+        const upstreamRes = await fetch(`${originUrl}/api/v1/web_mall/oauth/token`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(params).toString()
+        });
+
+        const tokenData = await upstreamRes.json().catch(() => ({}));
+                
+        if (!upstreamRes.ok || !tokenData.access_token) {
+          return res.status(400).json({
+            error: 'invalid_grant',
+            error_description: tokenData.error_description || tokenData.message || 'Token request failed'
+          });
+        }        
+
+        res.setHeader('Cache-Control', 'no-store');
+        
+        return res.status(200).json(tokenData);
+      } catch (err) {
+        if (err.code) {
+          return res.status(400).json({ error: err.code, error_description: err.desc });
+        }
+        console.error('[MCP OAuth] /mcp-gateway/oauth/token 异常:', err);
+        return res.status(500).json({ error: 'server_error' });
+      }
+    }
+  );
 
   return router;
 }
