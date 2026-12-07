@@ -34,12 +34,14 @@
     "lodash": "^4.18.1",
     "mcp-from-openapi": "^2.7.0",
     "morgan": "^1.10.1",
+    "pinia": "^4.1.0",
     "pug": "^3.0.2",
     "quill": "^2.0.3",
     "reconnecting-websocket": "^4.4.0",
     "tributejs": "^5.1.3",
     "vue": "^3.5.26",
     "vue-easy-dnd": "^2.1.3",
+    "vue-router": "^4.6.5",
     "vue-search-select": "^3.2.0",
     "workbox-cacheable-response": "^7.4.1",
     "workbox-expiration": "^7.4.1",
@@ -49,6 +51,7 @@
   },
   "devDependencies": {
     "@parcel/compressor-gzip": "^2.16.3",
+    "@parcel/config-default": "^2.16.4",
     "@parcel/optimizer-htmlnano": "^2.16.4",
     "@parcel/packager-raw-url": "^2.16.3",
     "@parcel/packager-xml": "^2.16.3",
@@ -75,7 +78,8 @@
     "vm-browserify": "^1.1.2"
   },
   "alias": {
-    "vue": "vue/dist/vue.esm-browser.prod.js"
+    "vue": "vue/dist/vue.cjs.prod.js",
+    "pinia": "pinia/dist/pinia.esm-browser.prod.js"
   },
   "staticFiles": {
     "staticPath": "public/resource"

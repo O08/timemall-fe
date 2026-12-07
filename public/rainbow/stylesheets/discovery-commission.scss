@@ -735,3 +735,35 @@ header {
 
   }
 }
+.brand {
+  align-items: center;
+  display: flex;
+  font-size: 17px;
+  font-weight: 700;
+  gap: 11px;
+  margin: 0 8px 24px;
+  padding-top: 24px;
+  padding-left: 10px;
+  color: #FFF;
+}
+.brand-mark {
+  align-items: center;
+  background:
+    linear-gradient(#151717, #151717) padding-box,
+    linear-gradient(135deg, #70d7ff, #71e4c9 42%, #ebdc65 70%, #d98ce8) border-box;
+  border: 2px solid transparent;
+  border-radius: 11px 5px 11px 5px;
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+.brand div {
+  display: flex;
+  flex-direction: column;
+}
+.brand small {
+  color: #565b59;
+  font-size: 7px;
+  letter-spacing: 0.16em;
+}

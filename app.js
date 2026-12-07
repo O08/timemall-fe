@@ -50,6 +50,9 @@ app.get('/link/parse',async (req,res)=>{
 
 });
 
+app.get(/^\/rainbow\/(teixcalaanli|finance|capital-flow|transactions|assets-distribution|join-oasis|create-oasis)$/, (req, res) => {
+  res.sendFile(path.join(__dirname, 'dist/rainbow/spa-portal/index.html'));
+});
 
 app.get('/',(req,res)=>{
   res.sendFile(__dirname+"/dist"+"/index.html")        //设置/ 下访问文件位置

@@ -1,0 +1,500 @@
+@import "npm:bootstrap/scss/bootstrap";
+@import "npm:bootstrap-icons/font/bootstrap-icons.css";
+
+
+
+@font-face {
+  font-family: 'blv-icon-font';
+  
+  // 🌟 Relative path mapping: steps out of views -> steps out of src -> enters public/
+  src: url('/common/icon/blv-icon.woff2') format('woff2');
+  
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.blv {
+  font-family: 'blv-icon-font' !important;
+  font-style: normal;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  display: inline-flex ;
+  align-items: center;
+  justify-content: center ;
+  flex-shrink: 0;
+
+  -webkit-text-stroke: 0.3px currentColor; 
+}
+
+.bii-personnal::before {
+  content: "\f000";
+}
+
+//  全局基础重置
+body {
+  margin: 0;
+  height: 100vh;
+  overflow-x: hidden;
+  background-color: #000;
+  color: #fdfdfd;
+  font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif;
+}
+
+//  三栏微前端基础骨架
+col-container {
+  display: flex;
+  background-color: #1a1a1a;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.sidebar-drawer {
+  display: flex;
+  flex-shrink: 0;
+  height: 100dvh;
+  background-color: #141414;
+}
+
+col-nav-main {
+  background-color: #001;
+  width: 80px;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 1030;
+}
+
+col-nav-main a {
+  text-decoration: none;
+}
+
+col-nav-sub {
+  background-color: #141414;
+  height: 100dvh;
+  width: 260px;
+  display: block;
+  flex-shrink: 0;
+}
+
+col-content {
+  background-color: #1a1a1a;
+  width: calc(100% - 340px);
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: block;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// 移动端与平板断点 (< 1400px)
+@media (max-width: 1399.98px) {
+  .sidebar-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 340px;
+    max-width: 100vw;
+    height: 100dvh;
+    z-index: 1045;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease-in-out;
+
+    &.is-open {
+      transform: translateX(0);
+    }
+  }
+
+  col-content {
+    width: 100%;
+    // height: calc(100dvh - 56px);
+  }
+}
+
+// 手机超小屏适配 (<= 576px，对齐原版 col-nav-sub 220px 宽度)
+@media (max-width: 576px) {
+  .sidebar-drawer {
+    width: 260px;
+  }
+
+  col-nav-sub {
+    width: 180px;
+  }
+}
+
+
+// 通用深色下拉菜单与按钮
+.dropdown-dark {
+  background: #242628;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 180px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  .dropdown-item {
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 6px;
+
+    &:hover,
+    &:focus {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    i {
+      margin-right: 10px;
+      opacity: 0.7;
+      font-size: 16px;
+    }
+
+    &.item-danger {
+      color: #f87171;
+
+      &:hover {
+        background: rgba(248, 113, 113, 0.1);
+      }
+    }
+  }
+
+  .dropdown-divider {
+    border-color: rgba(255, 255, 255, 0.06);
+    margin: 6px 0;
+  }
+}
+
+.btn-action-submit {
+  background-color: #5865f2 !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 12px !important;
+  border-radius: 4px !important;
+  transition: background-color 0.1s ease, opacity 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #4752c4 !important;
+  }
+
+  &:disabled {
+    opacity: 0.4 !important;
+    cursor: not-allowed !important;
+  }
+}
+
+.oasis-avatar-tiny {
+  width: 32px;
+  height: 32px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.button_user_vue {
+  color: #4CFFA9;
+  padding: 7px 16px;
+  background-color: unset;
+  border: none;
+
+  &:after {
+    content: none;
+  }
+}
+
+.brand-avatar {
+  border: none;
+  outline: none;
+  justify-content: center;
+  align-items: center;
+  padding: 1px 6px;
+  display: flex;
+  background-color: unset !important;
+
+  img {
+    padding: unset;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    position: relative;
+    object-fit: cover;
+  }
+}
+
+.bii-personnal::before {
+  content: "\f000";
+}
+
+.back-link-box {
+  height: 5rem;
+  padding-top: 1rem;
+  padding-bottom: 12px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-link-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  z-index: 2;
+
+  i {
+    -webkit-text-stroke: 1.5px;
+  }
+}
+
+.nav-container-wrapper {
+  height: 100%;
+  overflow-y: scroll;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.nav-item-default {
+  padding: 5px;
+  border-radius: 30px;
+  height: 46px;
+  width: 48px;
+  margin-top: 10px;
+  background-color: rgba(45, 44, 44, 0.9);
+}
+
+
+
+.nav-teixcalaanli-active,
+.nav-teixcalaanli:hover {
+  background-color: #009688;
+  border-radius: 5px;
+}
+
+.nav-teixcalaanli i,
+.nav-teixcalaanli-active i {
+  color: #36F7E5;
+  font-size: larger;
+  font-weight: 500;
+}
+
+.nav-private:hover,
+.nav-private-active {
+  background-color: #F44336;
+  border-radius: 5px;
+}
+
+.nav-private i,
+.nav-private-active i {
+  color: #fff;
+  font-size: larger;
+  font-weight: 500;
+}
+
+.nav-plus-studio i {
+  color: #ff9800;
+  font-size: larger;
+  font-weight: 500;
+}
+
+.nav-plus-studio:hover {
+  background-color: #cccccc44;
+  border-radius: 5px;
+}
+
+.nav-plus-pod i {
+  color: #ff8a65;
+  font-size: larger;
+  font-weight: 500;
+}
+
+.nav-plus-pod:hover {
+  background-color: #cccccc44;
+  border-radius: 5px;
+}
+
+.nav-plus-13—street i {
+  color: #d1c4e9;
+  font-size: larger;
+  font-weight: 500;
+}
+
+.nav-plus-13—street:hover {
+  background-color: #cccccc44;
+  border-radius: 5px;
+}
+
+.nav-affiliate:hover,
+.nav-affiliate-active {
+  background-color: #f8bbd0;
+  border-radius: 5px;
+}
+
+.nav-affiliate i,
+.nav-affiliate-active i {
+  color: #FF6464;
+  font-size: larger;
+  font-weight: 700;
+}
+
+.nav-discovery:hover,
+.nav-discovery-active {
+  background-color: #108b39;
+  border-radius: 5px;
+}
+
+.nav-setting {
+  height: 90px;
+  display: block;
+  position: relative;
+}
+
+.nav-setting a {
+  text-decoration: none;
+  color: #fff;
+}
+
+
+.nav-item-active {
+  border-radius: 12px;
+  padding: 2px;
+}
+
+.feature-logo {
+  height: 24px;
+}
+
+header {
+  z-index: 1020;
+  position: sticky;
+  top: 0;
+  height: 56px;
+  background: #161416;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.toggle-nav {
+  background: unset;
+  border: none;
+  text-align: end;
+
+  &:hover {
+    background-color: #000000;
+  }
+}
+
+.navbar-toggler {
+  background-color: unset;
+  border: none;
+  color: #fff;
+}
+
+@media only screen and (min-width: 1400px) {
+
+  header,
+  .toggle-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  header {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo {
+    justify-content: flex-end !important;
+  }
+}
+
+
+/*  滚动条 */
+.scroller {
+  --scrollbar-color-thumb: #1f1f1f;
+  --scrollbar-color-thumb-hover: #404040;
+  --scrollbar-color-track: transparent;
+  --scrollbar-width: thin;
+  --scrollbar-width-legacy: 6px;
+  --scrollbar-border-radius-thumb: 3px;
+}
+
+
+/* Modern browsers with `scrollbar-*` support */
+@supports (scrollbar-width: auto) {
+  .scroller {
+    scrollbar-color: var(--scrollbar-color-thumb) var(--scrollbar-color-track);
+    scrollbar-width: var(--scrollbar-width);
+  }
+
+}
+
+/* Legacy browsers with `::-webkit-scrollbar-*` support */
+@supports selector(::-webkit-scrollbar) {
+  .scroller::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-color-thumb);
+    border-radius: var(--scrollbar-border-radius-thumb);
+  }
+
+  .scroller::-webkit-scrollbar-track {
+    background: var(--scrollbar-color-track);
+  }
+
+  .scroller::-webkit-scrollbar {
+    max-width: var(--scrollbar-width-legacy);
+    max-height: var(--scrollbar-width-legacy);
+  }
+}
+
+
+* {
+  @extend .scroller;
+}
+
+.url-link{
+  text-decoration: none;
+  color: white;
+}
+.url-link:hover{
+  color: white;
+  text-underline-offset: .25em;
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: #fff;
+}
