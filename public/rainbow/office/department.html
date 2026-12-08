@@ -24,17 +24,17 @@
       <div class="offcanvas-xxl offcanvas-start" tabindex="-1" id="mcSidebar" aria-labelledby="mcSidebarOffcanvasLabel">
         <col-nav-main>
           <nav>
-            <div class="oasis-head-box">
-              <div class="oasis-head">
-                <a :href="'/'+oasisHandle">
-                  <img  class="oasis-avatar" :src="adaptiveImageUriV(announce.avatar) || oasisAvatarDefault" @error.once="e => { e.target.src = oasisAvatarDefault }">
-                </a>
-                <div class="oasis-title-box">
-                  <div class="oasis-title">后勤中心</div>
+            <a :href="'/'+oasisHandle">
+              <div class="tribe-office__head">
+                <span class="tribe-office__head-mark">
+                  <i class="bi bi-diagram-3"></i>
+                </span>
+                <div>
+                  <span :key="announce.title" class="tribe-office__head-title">{{announce.title}}</span>
+                  <small>OFFICE SUPPORT</small>
                 </div>
               </div>
-            </div>
-   
+            </a>
             <div class="list-group list-group-flush">
                 <a :href="'/'+oasisHandle+'/back-office/department'" class="list-group-item active">部门配置</a>
                 <a :href="'/'+oasisHandle+'/back-office/compensation'"  class="list-group-item">薪酬配置</a>
@@ -151,7 +151,7 @@
                         </tr>
                       </tbody>
                     </table>
-                    <nav v-if="!!departmentList_pagination.paging" aria-label="Page navigation" class="millstone-pagination">
+                    <nav v-if="departmentList_pagination.pages>1 && !!departmentList_pagination.paging" aria-label="Page navigation" class="millstone-pagination">
                       <ul class="pagination pagination-lg pagination-dark  border-0">
                         <li class="page-item" v-preventreclick @click="pagePre(departmentList_pagination)">
                           <a class="page-link" aria-label="Previous">
@@ -168,7 +168,7 @@
                         </li>
                       </ul>
                     </nav>
-                    <div v-if="departmentList_pagination.records.length==0" class="not-found-resource"><img
+                    <div v-if="departmentList_pagination.initialized && !departmentList_pagination.loading && departmentList_pagination.records.length==0" class="not-found-resource"><img
                         src="https://d13-content.oss-cn-hangzhou.aliyuncs.com/common/image/not-found-result.png"
                         alt="bluvarri-service-not-found">
                       <h4>未找到结果</h4>

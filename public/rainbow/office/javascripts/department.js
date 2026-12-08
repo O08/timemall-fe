@@ -55,6 +55,8 @@ const RootComponent = {
           pages: 0,
           records: [],
           paging: {},
+          loading: false,
+          initialized: false,
           param: {
               q: '',
               oasisId: ""
@@ -64,6 +66,7 @@ const RootComponent = {
           },
           responesHandler: (response)=>{
               if(response.code == 200){
+                  this.departmentList_pagination.initialized = true;
                   this.departmentList_pagination.size = response.department.size;
                   this.departmentList_pagination.current = response.department.current;
                   this.departmentList_pagination.total = response.department.total;

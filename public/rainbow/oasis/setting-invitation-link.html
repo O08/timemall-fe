@@ -26,12 +26,17 @@
 
         <col-nav-main>
           <nav>
-            <div class="oasis-head">
-              <a :href="'/'+oasisHandle">
-                <img class="oasis-avatar" :src="adaptiveImageUriV(announce.avatar) || oasisAvatarDefault" @error.once="e => { e.target.src = oasisAvatarDefault }">
-              </a>
-              <div class="oasis-title">{{announce.title}}</div>
-            </div>
+            <a :href="'/'+oasisHandle">
+              <div class="tribe-setting__head">
+                <span class="tribe-setting__head-mark">
+                  <i class="bi bi-gear"></i>
+                </span>
+                <div>
+                  <span class="ellipsis-1 tribe-setting__head-title">{{announce.title}}</span>
+                  <small>TRIBE SETTING</small>
+                </div>
+              </div>
+            </a>
             <div class="list-group list-group-flush">
               <a :href="'/'+oasisHandle+'/setting'" class="list-group-item">基础设置</a>
               <a :href="'/'+oasisHandle+'/setting-role'" class="list-group-item">身份组</a>

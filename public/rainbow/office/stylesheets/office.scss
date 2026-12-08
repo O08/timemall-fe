@@ -87,28 +87,6 @@ col-nav-main .oasis-avatar {
   background-color: #000;
 }
 
-.oasis-head-box {
-  margin-bottom: 24px;
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.oasis-head {
-  display: flex;
-  align-items: center;
-}
-
-.oasis-head .oasis-title {
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow-x: hidden;
-  margin-left: 8px;
-  color: #666;
-}
 
 .feature-title {
   font-size: 20px;
@@ -1051,4 +1029,107 @@ nav search
     padding: 6px 12px;
   }
 
+}
+
+.tribe-office__head {
+  align-items: center;
+  display: flex;
+  font-size: 17px;
+  font-weight: 700;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-top: 24px;
+  color: #FFF;
+}
+
+.tribe-office__head-mark {
+  align-items: center;
+  background:
+    linear-gradient(#151717, #151717) padding-box,
+    linear-gradient(135deg, #70d7ff, #71e4c9 42%, #ebdc65 70%, #d98ce8) border-box;
+  border: 2px solid transparent;
+  border-radius: 11px 5px 11px 5px;
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+  flex-shrink: 0;
+  transition: box-shadow 0.35s ease;
+}
+
+/* 齿轮旋转微交互 */
+.tribe-office__head-mark i,
+.tribe-office__head-mark svg {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 鼠标悬停整个头部时：齿轮回弹旋转 + 边框微光 */
+.tribe-office__head:hover .tribe-office__head-mark i,
+.tribe-office__head:hover .tribe-office__head-mark svg {
+  transform: rotate(60deg);
+}
+
+.tribe-office__head:hover .tribe-office__head-mark {
+  box-shadow: 0 0 12px rgba(113, 228, 201, 0.22);
+}
+
+.tribe-office__head div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;               
+  min-width: 0;           
+  min-height: 36px;  
+}
+
+/* 社区名称：电影感字间距收缩定格（Tracking-in） */
+.tribe-office__head-title {
+  display: block;        
+  max-width: 100%;
+  overflow: hidden;      
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  min-height: 22px;
+  line-height: 22px;
+  color: #ffffff;
+  animation: tracking-in-contract 0.6s cubic-bezier(0.215, 0.610, 0.355, 1.000) both;
+}
+
+/* 当数据还没回来（标题为空）时，保持隐身占位 */
+.tribe-office__head-title:empty {
+  animation: none;
+  opacity: 0;
+}
+
+.tribe-office__head-title:hover {
+  color: white;
+  text-underline-offset: 0.25em;
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: #fff;
+}
+
+.tribe-office__head small {
+  color: #565b59;
+  font-size: 7px;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+}
+
+/* 动画关键帧：字间距从略宽平滑凝聚收紧到正常间距 */
+@keyframes tracking-in-contract {
+  0% {
+    letter-spacing: 0.08em;
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.6;
+  }
+  100% {
+    letter-spacing: normal;
+    opacity: 1;
+  }
 }

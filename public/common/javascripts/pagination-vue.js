@@ -42,7 +42,12 @@ const Pagination = {
             // this.pageDataSource(info);
             this.processflow(info);
         },
+
         pageDataSource(info){
+
+            if (info.loading) return;
+            info.loading = true;
+
             const query = info.param ? '?' + new URLSearchParams(info.param).toString() : '';
 
             fetch(info.url + query, {
@@ -51,7 +56,10 @@ const Pagination = {
             })
             .then(res => res.ok ? res.json() : Promise.reject(res))
             .then(data => info.responesHandler(data))
-            .catch(err => console.error("Request Failed or Server Error:", err));
+            .catch(err => console.error("Request Failed or Server Error:", err))
+            .finally(() => {
+                info.loading = false;
+            });
 
         },
         interceptor(info){

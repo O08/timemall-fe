@@ -45,6 +45,8 @@ const RootComponent = {
           pages: 0,
           records: [],
           paging: {},
+          loading: false,
+          initialized: false,
           param: {
               q: '',
               status: '',
@@ -56,6 +58,7 @@ const RootComponent = {
           },
           responesHandler: (response)=>{
               if(response.code == 200){
+                  this.employeeList_pagination.initialized = true;
                   this.employeeList_pagination.size = response.employee.size;
                   this.employeeList_pagination.current = response.employee.current;
                   this.employeeList_pagination.total = response.employee.total;

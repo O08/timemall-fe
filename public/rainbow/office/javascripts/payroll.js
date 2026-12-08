@@ -78,6 +78,8 @@ const RootComponent = {
           pages: 0,
           records: [],
           paging: {},
+          loading: false,
+          initialized: false,
           param: {
               q: '',
               status: '',
@@ -88,6 +90,7 @@ const RootComponent = {
           },
           responesHandler: (response)=>{
               if(response.code == 200){
+                  this.payrollList_pagination.initialized = true;
                   this.payrollList_pagination.size = response.payroll.size;
                   this.payrollList_pagination.current = response.payroll.current;
                   this.payrollList_pagination.total = response.payroll.total;
