@@ -114,7 +114,7 @@ const OasisOptionCtlComponent = {
     <li v-if="initiatorRoleV()">
       <a  class="dropdown-item" :href="channelAssistantUrl">
         <button type="button" class="btn oasis-option">
-          <i class="bi bi-wrench-adjustable-circle me-1"></i> 频道助手
+          <i class="bi bi-layers me-1"></i> 频道助手
         </button>
       </a>
     </li>

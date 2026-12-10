@@ -140,6 +140,10 @@ col-content {
   min-width: 180px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 
+  li:not(:last-child) {
+    margin-bottom: 2px;
+  }
+
   .dropdown-item {
     color: rgba(255, 255, 255, 0.8);
     border-radius: 6px;

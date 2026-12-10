@@ -1,28 +1,54 @@
-import type { Directive } from 'vue';
+import type { Directive, DirectiveBinding } from 'vue';
 import { throttle } from 'lodash';
 
-export const vThrottleClick: Directive<HTMLElement, () => void> = {
-  mounted(el, binding) {
-    if (typeof binding.value !== 'function') return;
+type ClickHandler = (event: MouseEvent) => void;
 
-    // 冷却时间（默认 1000ms），支持通过指令参数传值，如 v-throttle-click:2000
-    const wait = Number(binding.arg) || 1000;
+interface ThrottleEl extends HTMLElement {
+  _throttledFn?: ReturnType<typeof throttle<ClickHandler>>;
+  _latestHandler?: ClickHandler;
+}
 
-    // leading: true（首次点击立即执行）, trailing: false（冷却结束不再补发）
-    const throttledFn = throttle(binding.value, wait, {
+function setupThrottle(el: ThrottleEl, binding: DirectiveBinding<ClickHandler>): void {
+  if (typeof binding.value !== 'function') return;
+
+  el._latestHandler = binding.value;
+
+  // 若已绑定过节流器，仅更新最新回调函数，不重置冷却计时器
+  if (el._throttledFn) return;
+
+  const wait = Number(binding.arg) || 1000;
+
+  const throttledFn = throttle<ClickHandler>(
+    (event: MouseEvent) => {
+      if (binding.modifiers.stop) event.stopPropagation();
+      if (binding.modifiers.prevent) event.preventDefault();
+      el._latestHandler?.(event);
+    },
+    wait,
+    {
       leading: true,
       trailing: false
-    });
+    }
+  );
 
-    el.addEventListener('click', throttledFn);
-    // 挂载到元素上方便卸载时清理
-    (el as any)._throttledFn = throttledFn;
+  el.addEventListener('click', throttledFn);
+  el._throttledFn = throttledFn;
+}
+
+//支持修饰符：额外兼容了 .stop 与 .prevent（如 v-throttle-click.stop:1500="() => ..."）。
+export const vThrottleClick: Directive<ThrottleEl, ClickHandler> = {
+  mounted(el, binding) {
+    setupThrottle(el, binding);
+  },
+  updated(el, binding) {
+    setupThrottle(el, binding);
   },
   unmounted(el) {
-    const fn = (el as any)._throttledFn;
-    if (fn) {
-      fn.cancel();
-      el.removeEventListener('click', fn);
+    if (el._throttledFn) {
+      el._throttledFn.cancel();
+      el.removeEventListener('click', el._throttledFn);
+      delete el._throttledFn;
+      delete el._latestHandler;
     }
   }
 };

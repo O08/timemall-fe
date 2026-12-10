@@ -12,7 +12,7 @@ export interface JoinOasisDto {
 }
 
 export const oasisApi = {
-  followOasis(oasisId: string | number, privateCode = '') {
+  followOasis(oasisId: string, privateCode = '') {
     const dto: JoinOasisDto = { oasisId, privateCode };
     return axios.put<ApiResponse>(
       `/api/v1/team/be_oasis_member?oasisId=${oasisId}&privateCode=${privateCode}`,
@@ -28,12 +28,24 @@ export const oasisApi = {
     return axios.get<ApiResponse>(`/api/v1/team/joinedOases?q=${q}`);
   },
 
-  fetchOasisChannelList(oasisId: string | number) {
+  fetchOasisChannelList(oasisId: string) {
     return axios.get<ApiResponse>(`/api/v1/team/oasis/${oasisId}/oasis_channel/list`);
+  },
+  sortOasisChannels(oasisId: string, sortJson: string) {
+    return axios.put<ApiResponse>('/api/v1/team/oasis/channel/sort', { oasisId, sortJson });
+  },
+  removeOasisChannel(oasisChannelId: string) {
+    return axios.delete<ApiResponse>(`/api/v1/team/oasis/channel/${oasisChannelId}/remove`);
+  },
+  getOasisAppList() {
+    return axios.get<ApiResponse>('/api/v1/team/oasis/app/list');
+  },
+  installOasisApp(oasisId: string, appId: string) {
+    return axios.post<ApiResponse>('/api/v1/team/oasis/app/get', { oasisId, appId });
   },
 
   // 公告与设置
-  getAnnounce(oasisId: string | number, oasisHandle: string, solution: string) {
+  getAnnounce(oasisId: string, oasisHandle: string, solution: string) {
     const params = new URLSearchParams({
       solution,
       oasisId: String(oasisId),
@@ -42,11 +54,11 @@ export const oasisApi = {
     return axios.get<ApiResponse>(`/api/v1/team/oasis/announce?${params}`);
   },
 
-  loadAnnounce(oasisId: string | number) {
+  loadAnnounce(oasisId: string) {
     return this.getAnnounce(oasisId, '', '1');
   },
 
-  loadAnnounceUsingId(oasisId: string | number) {
+  loadAnnounceUsingId(oasisId: string) {
     return this.getAnnounce(oasisId, '', '1');
   },
 
@@ -54,7 +66,7 @@ export const oasisApi = {
     return this.getAnnounce('', handle, '2');
   },
 
-  putAnnounce(oasisId: string | number, file: File | Blob) {
+  putAnnounce(oasisId: string, file: File | Blob) {
     const fd = new FormData();
     fd.append('file', file);
     return axios.put<ApiResponse>(`/api/v1/team/oasis/${oasisId}/announce`, fd);
@@ -64,42 +76,42 @@ export const oasisApi = {
     return axios.put<ApiResponse>('/api/v1/team/oasis/setting', dto);
   },
 
-  putAvatar(oasisId: string | number, file: File | Blob) {
+  putAvatar(oasisId: string, file: File | Blob) {
     const fd = new FormData();
     fd.append('file', file);
     return axios.put<ApiResponse>(`/api/v1/team/oasis/${oasisId}/avatar`, fd);
   },
   //  成员邀请与权限
-  inviteBrand(brandId: string, oasisId: string | number) {
+  inviteBrand(brandId: string, oasisId: string) {
     return axios.put<ApiResponse>('/api/v1/team/invite', { oasisId, brandId });
   },
 
-  fetchFriendListNotInOasis(q: string, oasisId: string | number) {
+  fetchFriendListNotInOasis(q: string, oasisId: string) {
     return axios.get<ApiResponse>(`/api/v1/team/oasis/friends?q=${q}&oasisId=${oasisId}`);
   },
 
-  doFetchOasisRoles(oasisId: string | number, q = '') {
+  doFetchOasisRoles(oasisId: string, q = '') {
     return axios.get<ApiResponse>(`/api/v1/team/oasis/role?q=${q}&oasisId=${oasisId}`);
   },
 
-  fetchUserCtaInfo(oasisId: string | number, userId: string | number) {
+  fetchUserCtaInfo(oasisId: string, userId: string) {
     return axios.get<ApiResponse>(`/api/v1/app/oasis/${oasisId}/user/${userId}/cta_info`);
   },
 
-  muteUser(channel: string | number, userId: string | number) {
+  muteUser(channel: string, userId: string) {
     return axios.put<ApiResponse>(`/api/v1/app/oasis/${channel}/user/${userId}/mute`, {});
   },
 
-  unmuteUser(channel: string | number, userId: string | number) {
+  unmuteUser(channel: string, userId: string) {
     return axios.put<ApiResponse>(`/api/v1/app/oasis/${channel}/user/${userId}/unmute`, {});
   },
 
   // 财务、快捷链接与权益
-  topUptoOasis(amount: number, oasisId: string | number) {
+  topUptoOasis(amount: number, oasisId: string) {
     return axios.post<ApiResponse>('/api/v1/team/top_up_to_oasis', { amount, oasisId });
   },
 
-  retrieveOasisFinInfo(oasisId: string | number) {
+  retrieveOasisFinInfo(oasisId: string) {
     return axios.get<ApiResponse>(`/api/v1/team/oasis_finance_board?oasisId=${oasisId}`);
   },
 
@@ -107,11 +119,11 @@ export const oasisApi = {
     return axios.get<ApiResponse>('/api/v1/team/finance_board');
   },
 
-  fetchFastLinks(id: string | number) {
+  fetchFastLinks(id: string) {
     return axios.get<ApiResponse>(`/api/v1/oasis/${id}/fast_link`);
   },
 
-  loadOasisLatestPeriodEquitySummary(oasisId: string | number) {
+  loadOasisLatestPeriodEquitySummary(oasisId: string) {
     return axios.get<ApiResponse>(`/api/v1/team/oasis/${oasisId}/equity/latest_period/summary`);
   },
   getAlipayAccounts() {
@@ -125,22 +137,22 @@ export const oasisApi = {
     });
   },
 
-  deleteAlipayAccount(accountId: string | number) {
+  deleteAlipayAccount(accountId: string) {
     return axios.delete<ApiResponse>(`/api/v1/team/delAlipayAccount?id=${accountId}`);
   },
 
-  withdrawToAlipayAccount(amount: string | number, toAccountId: string | number) {
+  withdrawToAlipayAccount(amount: string, toAccountId: string) {
     return axios.post<ApiResponse>('/api/v1/team/withdraw_to_alipay', {
       amount,
       toAccountId
     });
   },
-  acceptOasisInvitation(joinId: string | number) {
+  acceptOasisInvitation(joinId: string) {
     return axios.put<ApiResponse>('/api/v1/team/acceptOasisInvitation', null, {
       params: { id: joinId }
     });
   },
-  removeOasisInvitation(joinId: string | number) {
+  removeOasisInvitation(joinId: string) {
     return axios.delete<ApiResponse>(`/api/v1/team/oasis_join/${joinId}/remove`);
   },
   

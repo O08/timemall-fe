@@ -169,9 +169,9 @@ export const PriceSbu = new Map<string, string>([
   
   export const EnvWebsite = {
     PROD: 'https://bluvarri.com',
-    PROD_WWW: 'https://bluvarri.com',
+    PROD_WWW: 'https://www.bluvarri.com',
     PROD_WX_APPID: 'wx6b5d8cfe8cfbece5',
-    PROD_WX_QRCONNECT_URI: 'https://qq.com',
+    PROD_WX_QRCONNECT_URI: 'https://open.weixin.qq.com/connect/qrconnect',
     LOCAL: 'http://localhost'
   } as const;
   

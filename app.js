@@ -54,6 +54,10 @@ app.get(/^\/rainbow\/(teixcalaanli|finance|capital-flow|transactions|assets-dist
   res.sendFile(path.join(__dirname, 'dist/rainbow/spa-portal/index.html'));
 });
 
+app.get(['/:hd/apps', '/:hd/channels'], (req, res) => {
+  res.sendFile(path.join(__dirname, "dist/rainbow/spa-mini/index.html"))
+})
+
 app.get('/',(req,res)=>{
   res.sendFile(__dirname+"/dist"+"/index.html")        //设置/ 下访问文件位置
 });
@@ -224,9 +228,6 @@ app.get('/:hd/task/:id', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/arch/commission-ws.html")        //设置/ 下访问文件位置
 })
 
-app.get('/:hd/apps', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/oasis/mini-app-gallery.html")        //设置/ 下访问文件位置
-})
 
 app.get('/:hd/back-office/department', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/office/department.html")        //设置/ 下访问文件位置
@@ -241,9 +242,6 @@ app.get('/:hd/back-office/payroll', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/office/payroll.html")        //设置/ 下访问文件位置
 })
 
-app.get('/:hd/channels', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/oasis/mini-assistant.html")        //设置/ 下访问文件位置
-})
 app.get('/:hd/setting', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/oasis/setting.html")        //设置/ 下访问文件位置
 })

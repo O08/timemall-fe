@@ -18,7 +18,8 @@ export const useOasisNavStore = defineStore('oasisNav', {
   state: () => ({
     oasisAvatarDefault,
     joinedOases: [] as OasisItem[],
-    invitedOases: [] as OasisItem[]
+    invitedOases: [] as OasisItem[],
+    oasisInfo: {} as OasisItem
   }),
 
   actions: {
@@ -47,6 +48,17 @@ export const useOasisNavStore = defineStore('oasisNav', {
         }
       } catch (error) {
         console.error('加载已加入部落列表失败:', error);
+      }
+    },
+
+    async loadOasisInfoUsingHandle(handle: string): Promise<void> {
+      try {
+        const { data } = await oasisApi.loadAnnounceUsingHandle(handle);
+        if (data.code === 200) {
+          this.oasisInfo = data.announce || {};
+        }
+      } catch (error) {
+        console.error('加载部落信息失败:', error);
       }
     },
 
