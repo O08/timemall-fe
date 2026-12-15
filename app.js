@@ -58,6 +58,14 @@ app.get(['/:hd/apps', '/:hd/channels'], (req, res) => {
   res.sendFile(path.join(__dirname, "dist/rainbow/spa-mini/index.html"))
 })
 
+app.get(['/flier/inbox'], (req, res) => {
+  res.sendFile(path.join(__dirname, "dist/rainbow/spa-chat/index.html"))
+})
+
+app.get(['/messages', '/messages/:friendId'], (req, res) => {
+  res.sendFile(path.join(__dirname, "dist/rainbow/spa-chat/index.html"))
+})
+
 app.get('/',(req,res)=>{
   res.sendFile(__dirname+"/dist"+"/index.html")        //设置/ 下访问文件位置
 });
@@ -123,16 +131,6 @@ app.get('/mall/dsp-case/:case_no', (req, res) => {
 })
 app.get('/program/:id', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/epod/program.html")        //设置/ 下访问文件位置
-})
-
-
-
-app.get('/messages', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/arch/messages.html")        //设置/ 下访问文件位置
-})
-
-app.get('/messages/:friend', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/arch/messages.html")        //设置/ 下访问文件位置
 })
 
 app.get('/rainbow/oasis', (req, res) => {

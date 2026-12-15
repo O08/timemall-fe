@@ -28,6 +28,10 @@ export const oasisApi = {
     return axios.get<ApiResponse>(`/api/v1/team/joinedOases?q=${q}`);
   },
 
+  getCreatedOases(brandId: string) {
+    return axios.get<ApiResponse>(`/api/v1/team/shareOasis?brandId=${encodeURIComponent(brandId)}`);
+  },
+
   fetchOasisChannelList(oasisId: string) {
     return axios.get<ApiResponse>(`/api/v1/team/oasis/${oasisId}/oasis_channel/list`);
   },

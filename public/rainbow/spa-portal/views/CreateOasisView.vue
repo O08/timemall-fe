@@ -1084,7 +1084,6 @@ label small {
   padding-bottom: 16px;
 }
 .editor-head h1 {
-  font-size: 32px;
   margin: 8px 0 0;
 }
 .agreement-screen {
@@ -1101,7 +1100,6 @@ label small {
   padding-bottom: 18px;
 }
 .agreement-document h1 {
-  font-size: 30px;
   margin: 10px 0 6px;
 }
 .agreement-document ol {
@@ -1152,6 +1150,15 @@ label small {
 @media (max-width: 1399.98px) {
   .creator{
     height: calc(100dvh - 56px);
+  }
+  .preparation,
+  .basic-screen,
+  .upload-screen {
+    gap: 24px;
+    grid-template-columns: minmax(240px, .85fr) minmax(340px, 1.15fr);
+  }
+  h1{
+    font-size: 32px;
   }
 }
 @media (max-width: 1100px) {
@@ -1213,7 +1220,7 @@ label small {
     padding-block: 24px;
   }
   h1 {
-    font-size: 30px;
+    font-size: 22px;
   }
   .identity-visual {
     margin-top: 24px;

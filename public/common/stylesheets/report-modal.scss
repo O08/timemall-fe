@@ -25,6 +25,9 @@
 {
     border-color: #2f2f2f;
 }
+#reportOasisModal .modal-title{
+  font-size: 16px;
+}
 #reportOasisModal .modal-footer
 {
     border: none;
@@ -88,7 +91,7 @@
   border: none;
   border-radius: 3px;
   width: 100%;
-  font-size: 16px;
+  font-size: 13px;
   outline: none;
   padding: 10px;
 }
@@ -102,6 +105,11 @@
 }
 #reportOasisModal  .modal-content{
   max-height: 500px;
+}
+#reportOasisModal  .form-check {
+    font-size: 13px;
+    min-height: unset;
+    margin-bottom: 0;
 }
 
 #caseMaterialFile {

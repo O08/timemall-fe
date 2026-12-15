@@ -21,6 +21,14 @@ export function setupAuthGuard(router: Router): void {
   });
 
   router.afterEach((to) => {
+    cleanupOrphanedModals();
     document.title = to.meta.title || '班蔚';
   });
+}
+
+function cleanupOrphanedModals(): void {
+  document.querySelectorAll('.modal-backdrop').forEach((el) => el.remove());
+  document.body.classList.remove('modal-open');
+  document.body.style.removeProperty('overflow');
+  document.body.style.removeProperty('padding-right');
 }

@@ -95,8 +95,8 @@ col-content {
   }
 }
 
-// 移动端与平板断点 (< 1400px)
-@media (max-width: 1399.98px) {
+// 手机端使用抽屉导航，平板与电脑保持常驻侧栏布局
+@media (max-width: 767.98px) {
   .sidebar-drawer {
     position: fixed;
     top: 0;
@@ -115,11 +115,20 @@ col-content {
 
   col-content {
     width: 100%;
-    // height: calc(100dvh - 56px);
   }
 }
 
-// 手机超小屏适配 (<= 576px，对齐原版 col-nav-sub 220px 宽度)
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  col-nav-sub {
+    width: 220px;
+  }
+
+  col-content {
+    width: calc(100% - 300px);
+  }
+}
+
+// 窄屏手机压缩抽屉侧栏宽度
 @media (max-width: 576px) {
   .sidebar-drawer {
     width: 260px;
@@ -427,7 +436,70 @@ header {
   color: #fff;
 }
 
-@media only screen and (min-width: 1400px) {
+:root {
+  --page-header-height: 48px;
+  --page-header-bg: none;
+  --page-header-border: rgb(255 255 255 / 7%);
+}
+
+.page-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  height: var(--page-header-height);
+  min-height: var(--page-header-height);
+  flex: 0 0 var(--page-header-height);
+  align-items: center;
+  gap: 14px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--page-header-border);
+  background:
+    radial-gradient(ellipse at 12% -80%, rgb(88 101 242 / 13%), transparent 58%),
+    linear-gradient(105deg, #1d1f26 0%, var(--page-header-bg) 58%, #18191e 100%);
+  color: #dbdee1;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.page-header-menu {
+  display: none;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 4%);
+  color: #c9cbd2;
+  font-size: 21px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.page-header-menu:hover,
+.page-header-menu:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgb(255 255 255 / 14%);
+  background-color: rgb(255 255 255 / 9%);
+  color: #fff;
+}
+
+.page-header-menu:focus-visible {
+  outline: 2px solid #5865f2;
+  outline-offset: 2px;
+}
+
+.page-header-title {
+  min-width: 0;
+  overflow: hidden;
+  color: #f6f7fb;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media only screen and (min-width: 768px) {
 
   header,
   .toggle-nav {
@@ -442,10 +514,22 @@ header {
   }
 }
 
+@media (max-width: 767.98px) {
+  .page-header-menu {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 576px) {
   .logo {
     justify-content: flex-end !important;
   }
+
+  .page-header {
+    gap: 11px;
+    padding: 0 14px;
+  }
+
 }
 
 
@@ -501,4 +585,64 @@ header {
   text-decoration-line: underline;
   text-decoration-style: dashed;
   text-decoration-color: #fff;
+}
+
+.btn-action-cancel {
+  background-color: #4e5058 !important; 
+  color: #ffffff !important;   
+  border: none !important;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 12px !important;   
+  border-radius: 4px !important;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  box-shadow: none !important;
+  cursor: pointer;
+
+  // 鼠标悬浮：次级灰平滑微亮
+  &:hover { 
+    background-color: #6d6f78 !important; 
+  }
+
+  // 点击机械按下顿挫回弹
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+
+.btn-action-remove {
+  background-color: #da373c !important; 
+  color: #ffffff !important;
+  border: none !important;
+  font-size: 14px;
+  font-weight: 500;
+  
+  padding: 10px 12px !important; 
+  border-radius: 4px !important;
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; 
+  cursor: pointer;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background-color 0.1s ease, transform 0.1s ease, opacity 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #a92b2f !important; 
+  }
+
+  &:active:not(:disabled) {
+    background-color: #892225 !important;
+    transform: scale(0.98); 
+  }
+
+  &:disabled {
+    background-color: #da373c !important;
+    opacity: 0.4 !important;
+    cursor: not-allowed !important;
+    pointer-events: none;
+  }
 }
