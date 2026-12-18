@@ -359,7 +359,7 @@ function explainOpenDataFromWhere(dataSourceCode){
             desc="单品搜索"
             break;
         case FromWhere.CELL_SEARCH:
-            desc="特约搜索"
+            desc="技能搜索"
             break;
         case FromWhere.OASIS_SEARCH:
             desc="部落搜索"

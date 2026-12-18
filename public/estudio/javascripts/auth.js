@@ -34,7 +34,7 @@ export default function Auth(params) {
      return {
         data() {
             return {
-                user_already_login: false,
+                user_already_login: Boolean(getTidentity()),
                 defaultAvatarImage,
                 auth_init_finish: false
 
@@ -72,6 +72,7 @@ export default function Auth(params) {
                 var responese = Api.logout()
                 if(responese.code == 200){
                    this.user_already_login = false;
+                   this.removeIdentity();
                    goWelcome();
                 }
             },
@@ -120,7 +121,7 @@ export default function Auth(params) {
 }
 function getTidentity(){
     const identity = localStorage.getItem("Tidentity001");
-    return JSON.parse(identity);
+    return identity ? JSON.parse(identity) : null;
 }
 
 

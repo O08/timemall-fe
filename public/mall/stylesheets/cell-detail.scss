@@ -30,6 +30,11 @@ mall-app {
 .section-cell-detail-tab  {
     overflow: auto;
     height: 100%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; 
+    &::-webkit-scrollbar{
+        display: none; 
+    }
 }
 
 .mobile-nav-container{
@@ -130,6 +135,7 @@ mall-app {
     letter-spacing: 0.1rem;
     border-top-left-radius: unset;
     border-top-right-radius: unset;
+    font-size: 16px;
 
 }
 
@@ -168,8 +174,16 @@ mall-app {
     padding-top: 3rem;
 }
 .cell-title{
-    font-size: 24px;
+    font-size: 16px;
+    line-height: 1.875;
     font-weight: bold;
+    word-break: break-all;
+}
+.cell-intro-content{
+    font-size: 16px;
+    line-height: 1.875;
+    min-height: 30px;
+    white-space: pre-wrap;
     word-break: break-all;
 }
 .cell-content-item
@@ -404,7 +418,7 @@ mall-app {
     padding-left: 12px;
 }
 .brand-identity .brand-name{
-    font-size: 24px;
+    font-size: 16px;
     font-weight: bold;
     white-space: pre-wrap;
     text-overflow: ellipsis;
@@ -516,27 +530,141 @@ mall-app {
     overflow: hidden;
     margin-top: 6px;
 }
-.plan-panel-header{
-    display: flex;
-    width: 100%;
-    justify-content: start;
-    align-items: center;
-    padding-top: 12px;
-    padding-bottom: 12px;
+
+.plan-panel-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding-bottom: 24px;
 }
-.plan-item-wrapper{
-    display: flex;
-    align-items: center;
-    height: 100%;
-    border: 1px solid #fff;
-    border-radius: 5px;
-    color: #fff;
-    margin-left: 12px;
+
+.plan-panel-header-label {
+  color: #949ba4;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
+
+.plan-cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 480px;
+}
+
+
+.plan-item-wrapper {
+  position: relative;
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #18191c;
+  border: 1.5px solid #26272b;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.plan-item-wrapper:hover::before {
+  left: 150%;
+}
+
+
+.plan-item-wrapper:not(.active) {
+  background: #18191c;
+  border-color: #26272b;
+  opacity: 0.78;
+}
+
+.plan-item-wrapper:not(.active):hover {
+  opacity: 1;
+  background: #232428;
+  border-color: #4e5058;
+  transform: translateY(-2px);
+}
+
+.plan-item-wrapper.active {
+
+  padding: 13.5px 15.5px; /* 补偿 2px 边框宽度，防止切换时微幅跳动 */
+
+  box-shadow: rgba(147, 115, 238, 0.1) 0px 8px 32px;
+  background: linear-gradient(145deg, rgba(147, 115, 238, 0.12) 0%, rgb(26, 26, 26) 60%);
+  border-color: rgba(147, 115, 238, 0.35);
+
+}
+
+.plan-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plan-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-direction: column;
+}
+
+.plan-icon {
+  font-size: 16px;
+  line-height: 1;
+  filter: grayscale(0.4);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.plan-item-wrapper.active .plan-icon {
+  filter: grayscale(0);
+  transform: scale(1.1);
+}
+
+.plan-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #b5bac1;
+  transition: color 0.2s ease;
+}
+
+.plan-item-wrapper.active .plan-name {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.plan-desc {
+  font-size: 12px;
+  color: #72767d;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.plan-item-wrapper.active .plan-desc {
+  color: #e3e5e8;
+}
+
+.plan-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background: linear-gradient(90deg, #5865f2 0%, #b845c1 100%);
+  transition: opacity 0.2s ease;
+}
+.plan-badge__pro{
+   color: #ffdfb1;
+   background: linear-gradient(90deg, #f7e1c052 0, #e7b77452);
+}
+
 .plan-content-feature {
     min-height: 80px ;
 }
-.plan-content-header p ,.plan-feature-label,.cell-coupon-label,.plan-panel-header-label,.plan-expense-label{
+.plan-content-header p ,.plan-feature-label,.cell-coupon-label,.plan-expense-label{
     font-weight: 700;
 }
 .plan-feature-label{
@@ -546,7 +674,7 @@ mall-app {
     color: #aaa;
     font-size: 16px;
     font-weight: normal;
-    line-height: 1.675;
+    line-height: 1.875;
 }
 
 .paragraph{
@@ -560,7 +688,6 @@ mall-app {
     padding-left: unset;
 }
 .plan-item{
-    width: 80px;
     text-align: center;
     font-weight: bold;
 }
@@ -574,7 +701,7 @@ mall-app {
     width: 60%;
 }
 .plan-item-wrapper.active{
-    background-color: #fff;
+    background-color: #363636;
 }
 .plan-item-wrapper.active .plan-item{
     color: #121212;
@@ -766,7 +893,7 @@ mall-app {
 }
 // tablets ipad air mini pro
 @media (min-width: 768px) and  (max-width: 1024px) {
-    .sub-nav-container,.content-container{
+    .sub-nav-container,.content-container,.header-container{
         padding-left: 24px;
         padding-right: 24px;
       }
@@ -784,7 +911,19 @@ mall-app {
         font-size: 2.5rem;
     }
 }
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
+   
+    .plan-desc{
+        display: none;
+    }
+    .plan-badge{
+        font-size: 6px;
+        right: 4px;
+        top: 4px;
+    }
+    .plan-name{
+        font-size: 12px;
+    }
     .logo_link img{
         height: 24px;
      }

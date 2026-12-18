@@ -308,7 +308,7 @@ paths:
                                                             description: 商品Id
                                                             type: [string, "null"]
                                                         cellSaleVolume:
-                                                            description: 特约销量
+                                                            description: 技能销量
                                                             type: [string, "null"]
                                                         inChoice:
                                                             description: 是否已经添加到带货橱窗。示例：1 表示已经添加

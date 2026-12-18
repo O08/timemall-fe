@@ -94,7 +94,7 @@ const RootComponent = {
             var categoriesDesc="";
             switch(categories){
                 case "cell":
-                    categoriesDesc="特约";
+                    categoriesDesc="技能";
                     break; 
                 case "proposal":
                     categoriesDesc="提案";

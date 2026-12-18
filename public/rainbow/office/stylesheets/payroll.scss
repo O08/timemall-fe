@@ -1,35 +1,18 @@
-.dashboard-box,
-.order-list-box {
-    background-color: #161616;
-    border-radius: 10px;
-    padding: 16px;
-}
-
-a {
-    text-decoration: none;
-}
-
-.search-widget {
-    grid-auto-flow: column;
-    gap: 8px;
-    display: grid;
-}
-
 .dashboard-box {
     display: grid;
     gap: 20px;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     margin-bottom: 30px;
 }
 
 .stats-card {
-    background-color: #0f0f0f;
-    border-radius: 16px;
-    padding: 24px;
+    background-color: #2f2f2f50;
+    border-radius: 6px;
+    padding: 16px;
     text-align: center;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     transition: all 0.3s ease;
-    border: 1px solid #333;
+    border: none;
 }
 
 .stats-card:hover {
@@ -77,7 +60,7 @@ a {
 }
 
 .stats-value {
-    font-size: 32px;
+    font-size: 22px;
     font-weight: 700;
     color: #ffffff;
     line-height: 1.2;
@@ -90,14 +73,6 @@ a {
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
-
-
-.order-filter {
-    display: flex;
-    justify-content: space-between;
-}
-
-
 
 .col-option {
     width: 8%;
@@ -133,30 +108,9 @@ a {
     content: none;
 }
 
-.order-filter {
-    padding-bottom: 20px;
-}
-
-.order-filter .form-select {
-    width: 124px;
-    color: #c3bfbf;
-    background-color: #212529;
-    border: 1px solid #555;
-    border-radius: 5px;
-    max-width: 140px;
-    font-size: 14px;
-    line-height: 1.625;
-}
-
-
-
 .table-responsive .table,.table-responsive .not-found-resource {
     min-width: 1380px;
 }
-.content-core-box {
-  min-width: 680px;
-}
-
 
 #payOneEmployeeModal .oasis-avatar {
     width:  48px;
@@ -192,7 +146,7 @@ a {
 }
 
 .modal-bottom-section {
-    background-color: #2e2e2e;
+    background-color: #2e2e2e9d;
     padding-top: 20px;
     padding-bottom: 20px;
 }
@@ -325,3 +279,14 @@ a {
       }
     }
   }
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .dashboard-box {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 767.98px) {
+  .content-core-box {
+    min-width: 1480px;
+  }
+}

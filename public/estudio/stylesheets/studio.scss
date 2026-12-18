@@ -465,7 +465,7 @@ pt-app footer {
     height: 42px;
 }
 .sidebar {
-    padding: 32px 12px;
+    padding: 12px;
 }
 .sidebar .nav-link {
     margin-left: 0;
@@ -1006,8 +1006,8 @@ file upload
   height: 100%;
 }
 
-/* 大型设备（笔记本电脑/台式机，992 像素及以上） */
-@media only screen and (min-width: 1400px) {
+/* 大型设备 */
+@media only screen and (min-width: 1024px) {
   #bdSidebar{
     height: calc(100vh - 56px);
   }
@@ -1023,11 +1023,11 @@ file upload
       background-color: #5390EC;
   }
   } 
-  @media (min-width: 1400px){
+  @media (min-width: 1024px){
     .bd-layout {
       display: grid;
       grid-template-areas: "sidebar main";
-      grid-template-columns: 1fr 6fr;
+      grid-template-columns: 1.2fr 6fr;
       gap: 1.5rem;
   }
    .hdlayout{

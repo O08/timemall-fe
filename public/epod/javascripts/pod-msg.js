@@ -17,7 +17,7 @@ const RootComponent = {
     methods: {
 
         explainMsgTypeV(biz){
-            if(biz=='millstone') return "特约消息";
+            if(biz=='millstone') return "技能商品履约消息";
             if(biz=='plan') return "单品消息";
             return "未知业务";
         },

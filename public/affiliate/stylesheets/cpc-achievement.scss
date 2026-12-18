@@ -10,10 +10,6 @@ a {
 a {
     background-color: transparent;
 }
-.content-wrapper{
-    padding: 80px 24px;
-    height: auto;
-}
 .content-block{
     padding: 16px;
     background-color: #161616;
@@ -166,18 +162,9 @@ table .btn{
         min-width: 1000px;
     }
 }
-@media (min-width: 768px) and (max-width: 1399px) {
-    .content-wrapper{
-        padding: 40px 20px;
-    }
-}
 @media (max-width: 767px) {
     .Search-Button-Placeholder{
         font-size: .8rem;
-    }
-    .content-wrapper{
-        padding: 40px 12px;
-        padding-bottom: 140px; // moblie browser bootom
     }
     .condition-box{
         display: -webkit-box;

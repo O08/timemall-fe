@@ -8,9 +8,6 @@
     color: #fff;
     padding-left: 0;
 }
-.data-tb-filter:hover{
-    background-color: #212529;
-}
 .data-tb-container th{
     vertical-align: middle;
 }
@@ -123,14 +120,5 @@
                 padding: 16px !important;
             }
         }
-    }
-}
-
-
-@media (max-width: 576px) {
-    .data-tb-filter{
-        font-size: 14px;
-        padding: .25rem;
-        font-weight: bold;
     }
 }

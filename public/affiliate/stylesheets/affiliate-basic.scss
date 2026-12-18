@@ -1,3 +1,36 @@
+.content-wrapper{
+  padding: 80px 24px;
+  height: auto;
+}
+col-nav-sub{
+  width: 230px;
+}
+@media (min-width: 1024px){
+  header {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .content-wrapper{
+      padding: 40px 20px;
+  }
+  col-nav-sub{
+    width: 220px;
+  }
+}
+@media (max-width: 767px) {
+  .content-wrapper{
+    padding: 40px 12px;
+    padding-bottom: 140px; // moblie browser bootom
+  }
+  col-nav-sub{
+    width: 200px;
+  }
+  .offcanvas-lg.offcanvas-start{
+    width: 280px;
+  }
+}
+
 // Enhanced table-dark styling for better contrast and readability
 .table-dark {
     --bs-table-color: #ffffff;

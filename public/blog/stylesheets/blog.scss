@@ -48,7 +48,7 @@ header{
 .content-main,.header-container{
     padding-bottom: 100px;
     --gutterWidth: 24px;
-    --containerWidth: 680px;
+    --containerWidth: 780px;
     max-width: var(--containerWidth);
     padding: 0 var(--gutterWidth);
     margin-left: auto;
@@ -190,7 +190,7 @@ h3,p{
     line-height: 1.5;
     font-size: var(--t2-fs);
     letter-spacing: var(--t2-ls);
-    max-width: 670px;
+    max-width: 720px;
     counter-reset: orderedListCounter 0;
     --breakoutMarginDistance: calc(((min(100vw, var(--containerWidth)) - 100%) / -2) + var(--gutterWidth));
     margin: 56px auto 0px;
@@ -294,7 +294,12 @@ h1{
   .content-main ul li{
     margin-bottom: 8px;
   }
-@media (max-width: 1399.98px) {
+@media only screen and (width >= 768px) {
+    .toggle-nav {
+        display: none;
+    }
+}
+@media (max-width: 767.98px) {
     .header-container {
         justify-content: space-between;
     }
@@ -308,6 +313,9 @@ h1{
     }
     .header-container {
         --gutterWidth: 24px;
+    }
+    .back-link{
+        margin-left: 12px;
     }
 }
 @media (max-width: 576px) {

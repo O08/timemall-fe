@@ -14,12 +14,13 @@
 
 
     <link rel="stylesheet" href="/common/stylesheets/style.scss">
+    <link rel="stylesheet" href="/rainbow/stylesheets/discovery-basic.scss">
     <link rel="stylesheet" href="/rainbow/stylesheets/discovery-partner.scss">
 </head>
 <body class="xxl-hiden-menu">
   <micro-app class="d-flex flex-row" id="app" v-cloak>
 
-    <div v-if="!isLoading && !queryBid" class="offcanvas-xxl offcanvas-start" tabindex="-1" id="mcSidebar" aria-labelledby="mcSidebarOffcanvasLabel">
+    <div v-if="!isLoading && !queryBid" class="offcanvas-lg offcanvas-start" tabindex="-1" id="mcSidebar" aria-labelledby="mcSidebarOffcanvasLabel">
       <div class="sidebarContainer d-flex flex-row">
         <col-nav-main>
         <div class="back-link-box" onclick="history.back()">
@@ -167,7 +168,9 @@
           </div>
         </div>
       </header>
-      <div class="partner-banner-container d-flex align-items-center justify-content-center flex-column">
+      <div class="content-view">
+
+        <div class="partner-banner-container d-flex align-items-center justify-content-center flex-column">
           <h3>再小的个人和组织</h3>
           <span>都是一个独特的品牌!</span>
           <top-search class="section-top-serach">
@@ -180,171 +183,172 @@
               </div>
             </div>
           </top-search>
-      </div>
-      <div class="list-title">
-        <h3>数字名片</h3>
-        <div class="dropdown filter-component">
-          <button type="button" class="btn filter-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-            <i class="bi bi-filter-circle"></i>
-          </button>
-          <form class="dropdown-menu dark-theme p-3">
-            <div class="row g-2 g-md-3  row-cols-2">
-
-              <div class="filter-item">
-                <div class="form-check">
-                  <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.nearby" type="checkbox" class="form-check-input" id="inputNearby">
-                  <label class="form-check-label" for="inputNearby">
-                    附近的人
-                  </label>
-                </div>
-              </div>
-  
-              <div class="filter-item">
-                <div class="form-check">
-                  <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.hiring" type="checkbox" class="form-check-input" id="inputHiring">
-                  <label class="form-check-label" for="inputHiring">
-                    正在招聘
-                  </label>
-                </div>
-              </div>
-  
-              <div class="filter-item">
-                <div class="form-check">
-                  <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.availableForWork" type="checkbox" class="form-check-input" id="inputWork">
-                  <label class="form-check-label" for="inputWork">
-                    正在求职
-                  </label>
-                </div>
-              </div>
-  
-  
-              <div class="filter-item">
-                <div class="form-check">
-                  <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.enableMentorship" type="checkbox" class="form-check-input" id="inputEnableMentorship">
-                  <label class="form-check-label" for="inputEnableMentorship">
-                    正在收徒
-                  </label>
-                </div>
-              </div>
-  
-              <div class="filter-item">
-                <div class="form-check">
-                  <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.supportFreeCooperation" type="checkbox" class="form-check-input" id="inputSupportFreeCooperation">
-                  <label class="form-check-label" for="inputSupportFreeCooperation">
-                    自由合作
-                  </label>
-                </div>
-              </div>
-  
-              <div class="filter-item">
-                <div class="form-check">
-                  <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.loginInWeek" type="checkbox" class="form-check-input" id="inputWeekActivity">
-                  <label class="form-check-label" for="inputWeekActivity">
-                    一周内活跃
-                  </label>
-                </div>
-              </div>
-  
-              <div class="filter-item">
-                <div class="form-check">
-                  <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.freeNightCounsellor" type="checkbox" class="form-check-input" id="inputFreeNightCounsellor">
-                  <label class="form-check-label" for="inputFreeNightCounsellor">
-                    免费咨询
-                  </label>
-                </div>
-              </div>
-  
-              <div class="filter-item">
-                <div class="form-check">
-                  <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.enableFoodForWork" type="checkbox" class="form-check-input" id="inputFoodForWork">
-                  <label class="form-check-label" for="inputFoodForWork">
-                    以工换食
-                  </label>
-                </div>
-              </div>
-
-            </div>
-
-            
-
-          </form>
         </div>
-      </div>
-      <section class="section-team-grid">
-        <div  class="row g-2 g-md-3  row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-3 row-cols-xxl-3">
+        <div class="list-title">
+          <h3>数字名片</h3>
+          <div class="dropdown filter-component">
+            <button type="button" class="btn filter-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+              <i class="bi bi-filter-circle"></i>
+            </button>
+            <form class="dropdown-menu dark-theme p-3">
+              <div class="row g-2 g-md-3  row-cols-2">
 
-           <div class="col" v-for="partner in talentgrid_pagination.records">
-            <div class="partner-card-container" v-preventreclick @click="showPartnerInfoPreviewModalV(partner.id)">
-              <div class="partner-header-container">
-                <img :src="adaptiveImageUriV(partner.avatar) || defaultAvatarImage" alt="avatar" @error.once="e => { e.target.src = defaultAvatarImage }">
-                <div class="partner-detail-container">
-                  <div class="partner-info-box">
-                    <div class="partner-name-box">
-                      <span class="partner-name">
-                        {{partner.brandName}}
-                      </span>
-                    </div>
-                    <div class="partner-brand-info">
-                      <span class="vip-award"
-                      :class="{'enable-blue': Number(partner.enableBlue)}">
-                        <i class="bi bi-patch-check"></i>
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <div v-if="partner.mentorHonor" class="brand-bages">
-                    <div class="card-mentor-badge">{{explainMentorshipHonorV(partner.mentorHonor)}}</div>
+                <div class="filter-item">
+                  <div class="form-check">
+                    <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.nearby" type="checkbox" class="form-check-input" id="inputNearby">
+                    <label class="form-check-label" for="inputNearby">
+                      附近的人
+                    </label>
                   </div>
                 </div>
+    
+                <div class="filter-item">
+                  <div class="form-check">
+                    <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.hiring" type="checkbox" class="form-check-input" id="inputHiring">
+                    <label class="form-check-label" for="inputHiring">
+                      正在招聘
+                    </label>
+                  </div>
+                </div>
+    
+                <div class="filter-item">
+                  <div class="form-check">
+                    <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.availableForWork" type="checkbox" class="form-check-input" id="inputWork">
+                    <label class="form-check-label" for="inputWork">
+                      正在求职
+                    </label>
+                  </div>
+                </div>
+    
+    
+                <div class="filter-item">
+                  <div class="form-check">
+                    <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.enableMentorship" type="checkbox" class="form-check-input" id="inputEnableMentorship">
+                    <label class="form-check-label" for="inputEnableMentorship">
+                      正在收徒
+                    </label>
+                  </div>
+                </div>
+    
+                <div class="filter-item">
+                  <div class="form-check">
+                    <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.supportFreeCooperation" type="checkbox" class="form-check-input" id="inputSupportFreeCooperation">
+                    <label class="form-check-label" for="inputSupportFreeCooperation">
+                      自由合作
+                    </label>
+                  </div>
+                </div>
+    
+                <div class="filter-item">
+                  <div class="form-check">
+                    <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.loginInWeek" type="checkbox" class="form-check-input" id="inputWeekActivity">
+                    <label class="form-check-label" for="inputWeekActivity">
+                      一周内活跃
+                    </label>
+                  </div>
+                </div>
+    
+                <div class="filter-item">
+                  <div class="form-check">
+                    <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.freeNightCounsellor" type="checkbox" class="form-check-input" id="inputFreeNightCounsellor">
+                    <label class="form-check-label" for="inputFreeNightCounsellor">
+                      免费咨询
+                    </label>
+                  </div>
+                </div>
+    
+                <div class="filter-item">
+                  <div class="form-check">
+                    <input v-preventreclick  @change="filterTalentGridV"  true-value="1" false-value="" v-model="talentgrid_pagination.param.enableFoodForWork" type="checkbox" class="form-check-input" id="inputFoodForWork">
+                    <label class="form-check-label" for="inputFoodForWork">
+                      以工换食
+                    </label>
+                  </div>
+                </div>
+
               </div>
 
-              <div class="partner-occupation-or-bType">
-                <h3 class="display-one-content">{{ partner.brandTypeCode=='1' ?  (!partner.typeOfBusiness ? '未设置主体' :  parseTypeOfBusinessV(partner.typeOfBusiness)) : (!partner.occupation? '未设置职业' : partner.occupation)  }}</h3>
-              </div>
-              <p class="partner-intro">{{partner.title}}</p>
-              <div class="partner-meta-info">
-                <div  class="partner-meta-item">
-                  <i class="bi bi-buildings me-1"></i>
-                  {{ partner.brandTypeCode=='1' ? '机构' : '个人' }}
-                </div>
-                <div 
-                :class="{'active': partner.supportFreeCooperation== '1'}"
-                  class="partner-meta-item text-end">
-                  <i class="bi bi-opencollective me-1"></i>
-                  
-                  {{  partner.supportFreeCooperation== '1' ?  '支持自由合作' : '未开放外部合作' }}
+              
 
-                </div>
-                <div 
-                :class="{'active': partner.availableForWork== '1'}"
-                  class="partner-meta-item">
-                  <i class="bi bi-mortarboard me-1"></i>
-                  
-                  {{  partner.availableForWork== '1' ?  '可聘用' : '未开启求职' }}
-
-                </div>
-                <div 
-                   :class="{'active': partner.hiring== '1'}"
-                   class="partner-meta-item text-end">
-                  <i class="bi bi-duffle me-1"></i>
-                      {{  partner.hiring== '1' ?  '招聘中' : '无招聘计划'}}
-                </div>
-              </div>
-
-            </div>
-
-           </div>
-
-           <div v-if="talentgrid_pagination.records.length==0" class="not-found-resource">
-            <img src="https://d13-content.oss-cn-hangzhou.aliyuncs.com/common/image/not-found-result.png" alt="bluvarri-service-not-found">
-            <h4>未找到结果</h4>
-            <p>试试搜索别的吧。</p>
+            </form>
           </div>
-
-
         </div>
-      </section>
-     
+        <section class="section-team-grid">
+          <div  class="row g-2 g-md-3  row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-3 row-cols-xxl-3">
+
+            <div class="col" v-for="partner in talentgrid_pagination.records">
+              <div class="partner-card-container" v-preventreclick @click="showPartnerInfoPreviewModalV(partner.id)">
+                <div class="partner-header-container">
+                  <img :src="adaptiveImageUriV(partner.avatar) || defaultAvatarImage" alt="avatar" @error.once="e => { e.target.src = defaultAvatarImage }">
+                  <div class="partner-detail-container">
+                    <div class="partner-info-box">
+                      <div class="partner-name-box">
+                        <span class="partner-name">
+                          {{partner.brandName}}
+                        </span>
+                      </div>
+                      <div class="partner-brand-info">
+                        <span class="vip-award"
+                        :class="{'enable-blue': Number(partner.enableBlue)}">
+                          <i class="bi bi-patch-check"></i>
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <div v-if="partner.mentorHonor" class="brand-bages">
+                      <div class="card-mentor-badge">{{explainMentorshipHonorV(partner.mentorHonor)}}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="partner-occupation-or-bType">
+                  <h3 class="display-one-content">{{ partner.brandTypeCode=='1' ?  (!partner.typeOfBusiness ? '未设置主体' :  parseTypeOfBusinessV(partner.typeOfBusiness)) : (!partner.occupation? '未设置职业' : partner.occupation)  }}</h3>
+                </div>
+                <p class="partner-intro">{{partner.title}}</p>
+                <div class="partner-meta-info">
+                  <div  class="partner-meta-item">
+                    <i class="bi bi-buildings me-1"></i>
+                    {{ partner.brandTypeCode=='1' ? '机构' : '个人' }}
+                  </div>
+                  <div 
+                  :class="{'active': partner.supportFreeCooperation== '1'}"
+                    class="partner-meta-item text-end">
+                    <i class="bi bi-opencollective me-1"></i>
+                    
+                    {{  partner.supportFreeCooperation== '1' ?  '支持自由合作' : '未开放外部合作' }}
+
+                  </div>
+                  <div 
+                  :class="{'active': partner.availableForWork== '1'}"
+                    class="partner-meta-item">
+                    <i class="bi bi-mortarboard me-1"></i>
+                    
+                    {{  partner.availableForWork== '1' ?  '可聘用' : '未开启求职' }}
+
+                  </div>
+                  <div 
+                    :class="{'active': partner.hiring== '1'}"
+                    class="partner-meta-item text-end">
+                    <i class="bi bi-duffle me-1"></i>
+                        {{  partner.hiring== '1' ?  '招聘中' : '无招聘计划'}}
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div v-if="talentgrid_pagination.initialized && !talentgrid_pagination.loading && talentgrid_pagination.records.length === 0"  class="not-found-resource">
+              <img src="https://d13-content.oss-cn-hangzhou.aliyuncs.com/common/image/not-found-result.png" alt="bluvarri-service-not-found">
+              <h4>未找到结果</h4>
+              <p>试试搜索别的吧。</p>
+            </div>
+
+
+          </div>
+        </section>
+
+      </div>
     </col-content>
      <!-- Modal -->
     <div class="modal-container">

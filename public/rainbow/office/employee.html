@@ -10,8 +10,6 @@
     <title>员工档案</title>
     <script src="/common/javascripts/avif-webp.min.js"></script>
 
-    <link rel="stylesheet" href="/common/stylesheets/style.scss">
-
     <link rel="stylesheet" href="/rainbow/office/stylesheets/office.scss">
     <link rel="stylesheet" href="/rainbow/office/stylesheets/employee.scss">
 
@@ -19,7 +17,7 @@
 <body>
   <micro-app id="app" v-cloak>
     <main class="d-flex flex-row">
-      <div class="offcanvas-xxl offcanvas-start" tabindex="-1" id="mcSidebar" aria-labelledby="mcSidebarOffcanvasLabel">
+      <div class="offcanvas-md offcanvas-start" tabindex="-1" id="mcSidebar" aria-labelledby="mcSidebarOffcanvasLabel">
         <col-nav-main>
           <nav>
             <a :href="'/'+oasisHandle">
@@ -48,9 +46,9 @@
       <col-content>
 
         <header>
-          <div class="d-flex justify-content-between p-3 text-white">
+          <div class="d-flex h-100 justify-content-between px-3 text-white">
             <div class="d-flex align-items-center logo">
-              <a href="#" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+              <a href="#" class="d-flex align-items-center mb-0 text-white text-decoration-none">
                 <div class="align-middle">
                   <h2 class="my-0">后勤中心</h2>
                 </div>
@@ -72,61 +70,159 @@
 
           <div class="content-core-box">
 
-
-            <div class="feature-title">
-              员工列表
+            <div class="page-header-monolith">
+              <div class="title-wrapper"><span class="title-anchor"></span>
+                <h1 class="main-heading">员工档案</h1>
+              </div>
+              <p class="header-description">对在职及离职员工的各项信息、资料进行系统化收集、整理、保存和管理。 </p>
+              <div class="header-divider"></div>
             </div>
 
-            <div class="employee-filter">
-              <div class="search-widget">
-                <div id="nav-searchform">
-                  <div class="nav-search-btn">
+            <div class="filter-bar">
+              <button  v-preventreclick @click="showNewEmployeeModalV" class="btn btn-blv-primary"><i class="bi bi-plus"></i> 录入员工</button>
+              <!-- top search -->
+              <top-search class="section-top-serach">
+                <div class="input-group input-normal-search">
+                  <input  v-model="employeeList_pagination.param.q" @keyup.enter.native="searchEmployeeListV"  class="form-control top-search-input" type="text" placeholder="搜索..." aria-label="Search">
+                  <button v-preventreclick  @click="searchEmployeeListV" class="btn btn-outline-secondary input-group-search-btn" type="button">
                     <i class="bi bi-search"></i>
-                  </div>
-                  <div class="nav-search-content">
-                    <input v-model="employeeList_pagination.param.q" @keyup.enter.native="searchEmployeeListV"
-                      class="nav-search-input" type="text" autocomplete="off" maxlength="100" placeholder="搜索">
-                  </div>
+                  </button>
                 </div>
+              </top-search>
 
-                <select v-model="employeeList_pagination.param.status" @change="filterEmployeeListV"
-                  class="form-select custom-select">
-                  <option value="">全部状态</option>
-                  <option value="1">在职</option>
-                  <option value="2">离职</option>
-                  <option value="3">休假</option>
-                  <option value="4">试用期</option>
-                  <option value="5">工伤</option>
-                </select>
+              <div class="filter-item tagsContainer">
+                <div class="dropdown">
+                  <a class="btn-dropdown dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    状态
+                  </a>
 
-                <select v-model="employeeList_pagination.param.genre" @change="filterEmployeeListV"
-                  class="form-select custom-select">
-                  <option value="">全部类型</option>
-                  <option value="1">全职员工</option>
-                  <option value="2">兼职员工</option>
-                  <option value="3">临时工</option>
-                  <option value="4">实习生</option>
-                  <option value="5">合同工</option>
-                  <option value="6">志愿者</option>
-                  <option value="7">派遣员工</option>
-
-                </select>
-
-
+                  <ul class="dropdown-menu">
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="statusFilter__X1">在职</label>
+                          <input v-model="employeeList_pagination.param.status" @change="filterEmployeeListV" value="1" class="form-check-input" name="statusFilter" type="radio" id="statusFilter__X1">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="statusFilter__X2">离职</label>
+                          <input v-model="employeeList_pagination.param.status" @change="filterEmployeeListV" value="2" class="form-check-input" name="statusFilter" type="radio" id="statusFilter__X2">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="statusFilter__X3">休假</label>
+                          <input v-model="employeeList_pagination.param.status" @change="filterEmployeeListV" value="3" class="form-check-input" name="statusFilter" type="radio" id="statusFilter__X3">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="statusFilter__X4">试用期</label>
+                          <input v-model="employeeList_pagination.param.status" @change="filterEmployeeListV" value="4" class="form-check-input" name="statusFilter" type="radio" id="statusFilter__X4">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="statusFilter__X5">工伤</label>
+                          <input v-model="employeeList_pagination.param.status" @change="filterEmployeeListV" value="5" class="form-check-input" name="statusFilter" type="radio" id="statusFilter__X5">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="statusFilter__All">全部状态</label>
+                          <input v-model="employeeList_pagination.param.status" @change="filterEmployeeListV" :value="''" class="form-check-input" name="statusFilter" type="radio" id="statusFilter__All">
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
               </div>
 
+              <div class="filter-item tagsContainer">
+                <div class="dropdown">
+                  <a class="btn-dropdown dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    类型
+                  </a>
 
-              <div class="right-pannel">
-
-
-                <button v-preventreclick @click="showNewEmployeeModalV" class="btn-save" type="button">
-                  <div class="btn-content d-flex align-items-center justify-content-center">
-                    录入员工
-                  </div>
-                </button>
-
-              </div>
-
+                  <ul class="dropdown-menu">
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="genreFilter__X1">全职员工</label>
+                          <input v-model="employeeList_pagination.param.genre" @change="filterEmployeeListV" value="1" class="form-check-input" name="genreFilter" type="radio" id="genreFilter__X1">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="genreFilter__X2">兼职员工</label>
+                          <input v-model="employeeList_pagination.param.genre" @change="filterEmployeeListV" value="2" class="form-check-input" name="genreFilter" type="radio" id="genreFilter__X2">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="genreFilter__X3">临时工</label>
+                          <input v-model="employeeList_pagination.param.genre" @change="filterEmployeeListV" value="3" class="form-check-input" name="genreFilter" type="radio" id="genreFilter__X3">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="genreFilter__X4">实习生</label>
+                          <input v-model="employeeList_pagination.param.genre" @change="filterEmployeeListV" value="4" class="form-check-input" name="genreFilter" type="radio" id="genreFilter__X4">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="genreFilter__X5">合同工</label>
+                          <input v-model="employeeList_pagination.param.genre" @change="filterEmployeeListV" value="5" class="form-check-input" name="genreFilter" type="radio" id="genreFilter__X5">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="genreFilter__X6">志愿者</label>
+                          <input v-model="employeeList_pagination.param.genre" @change="filterEmployeeListV" value="6" class="form-check-input" name="genreFilter" type="radio" id="genreFilter__X6">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="genreFilter__X7">派遣员工</label>
+                          <input v-model="employeeList_pagination.param.genre" @change="filterEmployeeListV" value="7" class="form-check-input" name="genreFilter" type="radio" id="genreFilter__X7">
+                        </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="dropdown-item">
+                        <div class="form-check form-check-reverse">
+                          <label class="form-check-label" for="genreFilter__All">全部类型</label>
+                          <input v-model="employeeList_pagination.param.genre" @change="filterEmployeeListV" :value="''" class="form-check-input" name="genreFilter" type="radio" id="genreFilter__All">
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>      
 
             </div>
 
@@ -135,7 +231,7 @@
 
               <div class="table-responsive">
                 <div class="table-wrp">
-                  <table class="table table-sm fresh-ui-table table-hover align-middle">
+                  <table class="table table-sm table-borderless table-hover align-middle">
                     <thead>
                       <tr>
                         <th class="col-option"></th>
@@ -209,7 +305,7 @@
                       </tr>
                     </tbody>
                   </table>
-                  <nav v-if="employeeList_pagination.pages>1 && !!employeeList_pagination.paging" aria-label="Page navigation" class="millstone-pagination">
+                  <nav v-if="employeeList_pagination.initialized && !employeeList_pagination.loading && !!employeeList_pagination.paging" aria-label="Page navigation" class="millstone-pagination">
                     <ul class="pagination pagination-lg pagination-dark  border-0">
                       <li class="page-item" v-preventreclick @click="pagePre(employeeList_pagination)">
                         <a class="page-link" aria-label="Previous">
@@ -229,7 +325,7 @@
                   <div v-if="employeeList_pagination.initialized && !employeeList_pagination.loading && employeeList_pagination.records.length==0" class="not-found-resource"><img
                       src="https://d13-content.oss-cn-hangzhou.aliyuncs.com/common/image/not-found-result.png"
                       alt="bluvarri-service-not-found">
-                    <h4>未找到结果</h4>
+                    <h4>熬了个熬，未找到相关数据~</h4>
                   </div>
                 </div>
               </div>
@@ -497,13 +593,13 @@
               <div class="modal-footer d-flex justify-content-between border-0">
 
                 <button v-preventreclick @click="closeNewEmployeeModalV" type="button"
-                  class="btn btn-outline-secondary fresh-ui-btn">
+                  class="btn btn-action-cancel fresh-ui-btn">
                   <div class="contents">取消</div>
                 </button>
 
                 <button  v-preventreclick @click="addOneEmployeeV"
                 :class="{'disabled': !validateNewEmployeeModalCanSaveV()}"
-                 type="button" class="btn btn-primary fresh-ui-btn">提交</button>
+                 type="button" class="btn btn-action-submit fresh-ui-btn">提交</button>
 
               </div>
 

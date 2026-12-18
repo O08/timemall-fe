@@ -10,8 +10,6 @@
     <title>薪酬配置</title>
     <script src="/common/javascripts/avif-webp.min.js"></script>
 
-    <link rel="stylesheet" href="/common/stylesheets/style.scss">
-
     <link rel="stylesheet" href="/rainbow/office/stylesheets/office.scss">
     <link rel="stylesheet" href="/rainbow/office/stylesheets/compensation.scss">
 
@@ -21,7 +19,7 @@
 <body>
   <micro-app id="app" v-cloak>
     <main class="d-flex flex-row">
-      <div class="offcanvas-xxl offcanvas-start" tabindex="-1" id="mcSidebar" aria-labelledby="mcSidebarOffcanvasLabel">
+      <div class="offcanvas-md offcanvas-start" tabindex="-1" id="mcSidebar" aria-labelledby="mcSidebarOffcanvasLabel">
         <col-nav-main>
           <nav>
             <a :href="'/'+oasisHandle">
@@ -50,9 +48,9 @@
       <col-content>
 
         <header>
-          <div class="d-flex justify-content-between p-3 text-white">
+          <div class="d-flex h-100 justify-content-between px-3 text-white">
             <div class="d-flex align-items-center logo">
-              <a href="#" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+              <a href="#" class="d-flex align-items-center mb-0 text-white text-decoration-none">
                 <div class="align-middle">
                   <h2 class="my-0">后勤中心</h2>
                 </div>
@@ -73,62 +71,105 @@
         <div class="content-container">
 
             <div class="content-core-box">
-  
-  
-              <div class="feature-title">
-                薪酬配置
+
+              <div class="page-header-monolith">
+                <div class="title-wrapper"><span class="title-anchor"></span>
+                  <h1 class="main-heading">薪酬配置</h1>
+                </div>
+                <p class="header-description">动态调整薪酬策略、结构和分配方式。 </p>
+                <div class="header-divider"></div>
               </div>
-  
-              <div class="employee-filter">
-                <div class="search-widget">
-                  <div id="nav-searchform">
-                    <div class="nav-search-btn">
+
+              <div class="filter-bar">
+                <button  v-preventreclick @click="showNewBenefitModalV" class="btn btn-blv-primary"><i class="bi bi-plus"></i> 录入条目</button>
+                <!-- top search -->
+                <top-search class="section-top-serach">
+                  <div class="input-group input-normal-search">
+                    <input  v-model="salaryElementList_pagination.param.q" @keyup.enter.native="searchV"  class="form-control top-search-input" type="text" placeholder="搜索..." aria-label="Search">
+                    <button v-preventreclick  @click="searchV" class="btn btn-outline-secondary input-group-search-btn" type="button">
                       <i class="bi bi-search"></i>
-                    </div>
-                    <div class="nav-search-content">
-                      <input v-model="salaryElementList_pagination.param.q" @keyup.enter.native="searchV" 
-                        class="nav-search-input" type="text" autocomplete="off" maxlength="100" placeholder="搜索">
-                    </div>
+                    </button>
                   </div>
-  
-                  <select v-model="salaryElementList_pagination.param.status" @change="filterListV"
-                    class="form-select custom-select">
-                    <option value="">全部状态</option>
-                    <option value="0">已停用</option>
-                    <option value="1">生效中</option>
-                  </select>
-  
-                  <select v-model="salaryElementList_pagination.param.direction"  @change="filterListV"
-                    class="form-select custom-select">
-                    <option value="">全部类型</option>
-                    <option value="1">发放</option>
-                    <option value="-1">扣除</option>
-                  </select>
-  
-  
+                </top-search>
+
+                <div class="filter-item tagsContainer">
+                  <div class="dropdown">
+                    <a class="btn-dropdown dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      状态
+                    </a>
+
+                    <ul class="dropdown-menu">
+                      <li>
+                        <div class="dropdown-item">
+                          <div class="form-check form-check-reverse">
+                            <label class="form-check-label" for="statusFilter__Invalid">已停用</label>
+                            <input v-model="salaryElementList_pagination.param.status" @change="filterListV" value="0" class="form-check-input" name="statusFilter" type="radio" id="statusFilter__Invalid">
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-item">
+                          <div class="form-check form-check-reverse">
+                            <label class="form-check-label" for="statusFilter__Valid">生效中</label>
+                            <input v-model="salaryElementList_pagination.param.status" @change="filterListV" value="1" class="form-check-input" name="statusFilter" type="radio" id="statusFilter__Valid">
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-item">
+                          <div class="form-check form-check-reverse">
+                            <label class="form-check-label" for="statusFilter__All">全部状态</label>
+                            <input v-model="salaryElementList_pagination.param.status" @change="filterListV" :value="''" class="form-check-input" name="statusFilter" type="radio" id="statusFilter__All">
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
-  
-  
-                <div class="right-pannel">
-  
-  
-                  <button v-preventreclick @click="showNewBenefitModalV" class="btn-save" type="button">
-                    <div class="btn-content d-flex align-items-center justify-content-center">
-                      录入条目
-                    </div>
-                  </button>
-  
+                
+                <div class="filter-item tagsContainer">
+                  <div class="dropdown">
+                    <a class="btn-dropdown dropdown-toggle" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      类型
+                    </a>
+
+                    <ul class="dropdown-menu">
+                      <li>
+                        <div class="dropdown-item">
+                          <div class="form-check form-check-reverse">
+                            <label class="form-check-label" for="directionFilter__Give">发放</label>
+                            <input v-model="salaryElementList_pagination.param.direction" @change="filterListV" value="1" class="form-check-input" name="directionFilter" type="radio" id="directionFilter__Give">
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-item">
+                          <div class="form-check form-check-reverse">
+                            <label class="form-check-label" for="directionFilter__Deduct">扣除</label>
+                            <input v-model="salaryElementList_pagination.param.direction" @change="filterListV" value="-1" class="form-check-input" name="directionFilter" type="radio" id="directionFilter__Deduct">
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-item">
+                          <div class="form-check form-check-reverse">
+                            <label class="form-check-label" for="directionFilter__All">全部类型</label>
+                            <input v-model="salaryElementList_pagination.param.direction" @change="filterListV" :value="''" class="form-check-input" name="directionFilter" type="radio" id="directionFilter__All">
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
-  
-  
+
               </div>
-  
+
               <div class="employees-box mt-4">
   
   
                 <div class="table-responsive">
                   <div class="table-wrp">
-                    <table class="table table-sm fresh-ui-table table-hover align-middle">
+                    <table class="table table-sm table-borderless table-hover align-middle">
                       <thead>
                         <tr>
                           <th class="col-option"></th>
@@ -169,7 +210,7 @@
                         </tr>
                       </tbody>
                     </table>
-                    <nav v-if="salaryElementList_pagination.pages>1 && !!salaryElementList_pagination.paging" aria-label="Page navigation" class="millstone-pagination">
+                    <nav v-if="salaryElementList_pagination.initialized && !salaryElementList_pagination.loading && !!salaryElementList_pagination.paging" aria-label="Page navigation" class="millstone-pagination">
                       <ul class="pagination pagination-lg pagination-dark  border-0">
                         <li class="page-item" v-preventreclick @click="pagePre(salaryElementList_pagination)">
                           <a class="page-link" aria-label="Previous">
@@ -189,7 +230,7 @@
                     <div v-if="salaryElementList_pagination.initialized && !salaryElementList_pagination.loading && salaryElementList_pagination.records.length==0" class="not-found-resource"><img
                         src="https://d13-content.oss-cn-hangzhou.aliyuncs.com/common/image/not-found-result.png"
                         alt="bluvarri-service-not-found">
-                      <h4>未找到结果</h4>
+                      <h4>熬了个熬，未找到相关数据~</h4>
                     </div>
                   </div>
                 </div>
@@ -240,13 +281,13 @@
               <div class="modal-footer d-flex justify-content-between border-0">
 
                 <button v-preventreclick @click="closeNewBenefitModalV" type="button"
-                  class="btn btn-outline-secondary fresh-ui-btn">
+                  class="btn btn-action-cancel fresh-ui-btn">
                   <div class="contents">取消</div>
                 </button>
 
                 <button  v-preventreclick @click="addOneSalaryItemV" type="button"
                 :class="{'disabled': !validateNewBenefitFormV()}"
-                 class="btn btn-primary fresh-ui-btn">添加</button>
+                 class="btn btn-action-submit fresh-ui-btn">添加</button>
 
               </div>
 
@@ -289,13 +330,13 @@
               <div class="modal-footer d-flex justify-content-between border-0">
 
                 <button v-preventreclick @click="closeEditBenefitModalV" type="button"
-                  class="btn btn-outline-secondary fresh-ui-btn">
+                  class="btn btn-action-cancel fresh-ui-btn">
                   <div class="contents">取消</div>
                 </button>
 
                 <button  v-preventreclick @click="editSalaryItemV" type="button" 
                   :class="{'disabled': !validateEditBenefitFormCanSaveV()}"
-                  class="btn btn-primary fresh-ui-btn">提交</button>
+                  class="btn btn-action-submit fresh-ui-btn">提交</button>
 
               </div>
 

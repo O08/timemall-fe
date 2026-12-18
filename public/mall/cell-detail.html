@@ -210,7 +210,7 @@
                       <div class="opt_item_head">
                         <a>
                           <button v-preventreclick  @click="showOasisReportModalV" class="btn btn-dark  copy-link d-flex justify-content-center">
-                            <i class="bi bi-exclamation-diamond"></i>
+                            <i class="bi bi-flag"></i>
                           </button>
                         </a>
                       </div>
@@ -501,30 +501,56 @@
                 <div class="tab-pane fade " id="plan-tab-pane" role="tabpanel" aria-labelledby="plan-tab" tabindex="0">
                   <div class="plan-panel-header">
                     <div class="plan-panel-header-label">
-                      套餐：
+                      选择服务套餐
                     </div>
-                    <div 
-                      :class="{'active': displayPlan.planType==='bird' }"
-                      @click="configRenderPlanV('bird')"  v-if="hasCellPlanV('bird')" class="plan-item-wrapper">
-                      <div class="plan-item">
-                        小鸟
+                    
+                    <div class="plan-cards-grid">
+                      <div 
+                        :class="{'active': displayPlan.planType==='bird' }"
+                        @click="configRenderPlanV('bird')"  
+                        v-if="hasCellPlanV('bird')" 
+                        class="plan-item-wrapper">
+                        <div class="plan-item">
+                          <div class="plan-title-row">
+                            <span class="plan-icon">🕊️</span>
+                            <span class="plan-name">小鸟</span>
+                          </div>
+                          <div class="plan-desc">基础套餐 · 轻量起步</div>
+                        </div>
                       </div>
-                    </div>
-                    <div 
-                     :class="{'active': displayPlan.planType==='eagle' }"
-                      @click="configRenderPlanV('eagle')"  v-if="hasCellPlanV('eagle')" class="plan-item-wrapper">
-                      <div class="plan-item">
-                        老鹰
+
+                      <div 
+                        :class="{'active': displayPlan.planType==='eagle' }"
+                        @click="configRenderPlanV('eagle')"  
+                        v-if="hasCellPlanV('eagle')" 
+                        class="plan-item-wrapper">
+                        <div class="plan-badge">推荐</div>
+                        <div class="plan-item">
+                          <div class="plan-title-row">
+                            <span class="plan-icon">🦅</span>
+                            <span class="plan-name">老鹰</span>
+                          </div>
+                          <div class="plan-desc">标准套餐 · 均衡之选</div>
+                        </div>
                       </div>
-                    </div>
-                    <div 
-                    :class="{'active': displayPlan.planType==='albatross' }"
-                      @click="configRenderPlanV('albatross')"  v-if="hasCellPlanV('albatross')" class="plan-item-wrapper">
-                      <div class="plan-item">
-                        信天翁
+
+                      <div 
+                        :class="{'active': displayPlan.planType==='albatross' }"
+                        @click="configRenderPlanV('albatross')"  
+                        v-if="hasCellPlanV('albatross')" 
+                        class="plan-item-wrapper is-flagship">
+                        <div class="plan-badge plan-badge__pro">PRO</div>
+                        <div class="plan-item">
+                          <div class="plan-title-row">
+                            <span class="plan-icon">🌊</span>
+                            <span class="plan-name">信天翁</span>
+                          </div>
+                          <div class="plan-desc">旗舰套餐 · 极致体验</div>
+                        </div>
                       </div>
                     </div>
                   </div>
+
                   <div class="plan-content-container">
                    
                    

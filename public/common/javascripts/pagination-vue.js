@@ -3,6 +3,7 @@ const Pagination = {
         pageInit(info){
            info.param.current = 1;
            info.param.size = info.size;
+           info.initialized = false;
            
         //    this.pageDataSource(info);
               this.processflow(info);
@@ -59,6 +60,7 @@ const Pagination = {
             .catch(err => console.error("Request Failed or Server Error:", err))
             .finally(() => {
                 info.loading = false;
+                info.initialized = true;
             });
 
         },

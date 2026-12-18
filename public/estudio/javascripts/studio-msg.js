@@ -18,7 +18,7 @@ const RootComponent = {
         explainMsgTypeV(biz){
             if(biz=='mps_to_supplier') return "商单采购商消息";
             if(biz=='mps_to_purchaser') return "商单服务商消息";
-            if(biz=='millstone') return "特约消息";
+            if(biz=='millstone') return "技能商品履约消息";
             if(biz=='plan') return "单品消息";
             return "未知业务";
         },

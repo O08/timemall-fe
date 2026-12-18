@@ -14,12 +14,13 @@
 
 
     <link rel="stylesheet" href="/common/stylesheets/style.scss">
+    <link rel="stylesheet" href="/rainbow/stylesheets/discovery-basic.scss">
     <link rel="stylesheet" href="/rainbow/stylesheets/discovery-oasis.scss">
 </head>
 <body class="xxl-hiden-menu">
   <micro-app class="d-flex flex-row" id="app" v-cloak>
    
-    <div class="offcanvas-xxl offcanvas-start" tabindex="-1" id="mcSidebar" aria-labelledby="mcSidebarOffcanvasLabel">
+    <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="mcSidebar" aria-labelledby="mcSidebarOffcanvasLabel">
       <div class="sidebarContainer d-flex flex-row">
         <col-nav-main>
         <div class="back-link-box" onclick="history.back()">
@@ -148,25 +149,27 @@
       </div>
     </div>
     <col-content>
-    <header>
-      <div class="d-flex justify-content-between h-100 align-items-center text-white">
-        <div class="d-flex align-items-center logo">
-          <a href="#" class="d-flex align-items-center  text-white text-decoration-none">
-            <div class="align-middle">
-              <img src="/common/images/blv-rainbow-logo-trail.png" class="feature-logo" alt="feature logo">
-            </div>
-          </a>
+      <header>
+        <div class="d-flex justify-content-between h-100 align-items-center text-white">
+          <div class="d-flex align-items-center logo">
+            <a href="#" class="d-flex align-items-center  text-white text-decoration-none">
+              <div class="align-middle">
+                <img src="/common/images/blv-rainbow-logo-trail.png" class="feature-logo" alt="feature logo">
+              </div>
+            </a>
+          </div>
+          <div class="toggle-nav">
+            <button class="navbar-toggler p-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mcSidebar" aria-controls="bdSidebar" aria-label="Toggle mcSidebar navigation">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="bi" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M2.5 11.5A.5.5 0 0 1 3 11h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 3h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"></path>
+              </svg>
+            </button>
+          </div>
         </div>
-        <div class="toggle-nav">
-          <button class="navbar-toggler p-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mcSidebar" aria-controls="bdSidebar" aria-label="Toggle mcSidebar navigation">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="bi" fill="currentColor" viewBox="0 0 16 16">
-              <path fill-rule="evenodd" d="M2.5 11.5A.5.5 0 0 1 3 11h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 3h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
-      <div class="team-banner-container d-flex align-items-center justify-content-center flex-column">
+      </header>
+      <div class="content-view">
+
+        <div class="team-banner-container d-flex align-items-center justify-content-center flex-column">
           <h3>发现有趣的社区</h3>
           <span>体验多彩生活方式！</span>
           <top-search class="section-top-serach">
@@ -179,45 +182,45 @@
               </div>
             </div>
           </top-search>
-      </div>
-      <div class="list-title">
-        <h3>特色部落</h3>
-      </div>
-      <section class="section-team-grid">
-        <div  class="row g-2 g-md-3  row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 row-cols-xl-4 row-cols-xxl-4">
-          <div v-for="oasis in oasisgrid_pagination.records" class="col">
-            <div class="team-card-container  px-2">
-              <a :href="'/' + oasis.handle" class="text-decoration-none" style="color: unset;">
-    
-              <!-- <img class="card-img-top mt-3" src="/rainbow/images/discovery-oasis-banner.jpg"> -->
-              <img :src="adaptiveImageUriV(oasis.avatar) || defaultOasisPreviewImage" class="card-img-top mt-2" alt="..." @error.once="e => { e.target.src = defaultOasisPreviewImage }">
-
-              <div class="card-body">
-                <div class="oasis-title-wrapper">
-                  <h6 class="mt-2">{{oasis.title}}</h6>
-                </div>
-                <p class="profile-meta">
-                  {{explainOasisMarkEnumV(oasis.mark)}}<span class="sep">·</span>{{Number(oasis.membership).toLocaleString('en-US')}} 位成员
-                </p>
-                <div class="oasis-intro-wrapper">
-                  <p class="help-text">{{oasis.subTitle}}</p>
-                </div>
-
-              </div>
-              </a>
-            </div>
-            
-          </div>
-          <div v-if="oasisgrid_pagination.records.length==0" class="not-found-resource">
-            <img src="https://d13-content.oss-cn-hangzhou.aliyuncs.com/common/image/not-found-result.png" alt="bluvarri-service-not-found">
-            <h4>未找到结果</h4>
-            <p>试试搜索别的吧。</p>
-          </div>
-
         </div>
-      </section>
-     
+        <div class="list-title">
+          <h3>特色部落</h3>
+        </div>
+        <section class="section-team-grid">
+          <div  class="row g-2 g-md-3  row-cols-1 row-cols-sm-1 row-cols-md-3 row-cols-lg-4 row-cols-xl-4 row-cols-xxl-4">
+            <div v-for="oasis in oasisgrid_pagination.records" class="col">
+              <div class="team-card-container  px-2">
+                <a :href="'/' + oasis.handle" class="text-decoration-none" style="color: unset;">
+      
+                <!-- <img class="card-img-top mt-3" src="/rainbow/images/discovery-oasis-banner.jpg"> -->
+                <img :src="adaptiveImageUriV(oasis.avatar) || defaultOasisPreviewImage" class="card-img-top mt-2" alt="..." @error.once="e => { e.target.src = defaultOasisPreviewImage }">
 
+                <div class="card-body">
+                  <div class="oasis-title-wrapper">
+                    <h6 class="mt-2">{{oasis.title}}</h6>
+                  </div>
+                  <p class="profile-meta">
+                    {{explainOasisMarkEnumV(oasis.mark)}}<span class="sep">·</span>{{Number(oasis.membership).toLocaleString('en-US')}} 位成员
+                  </p>
+                  <div class="oasis-intro-wrapper">
+                    <p class="help-text">{{oasis.subTitle}}</p>
+                  </div>
+
+                </div>
+                </a>
+              </div>
+              
+            </div>
+            <div v-if="oasisgrid_pagination.initialized && !oasisgrid_pagination.loading && oasisgrid_pagination.records.length === 0" class="not-found-resource">
+              <img src="https://d13-content.oss-cn-hangzhou.aliyuncs.com/common/image/not-found-result.png" alt="bluvarri-service-not-found">
+              <h4>未找到结果</h4>
+              <p>试试搜索别的吧。</p>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
 
     </col-content>
   </micro-app>

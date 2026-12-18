@@ -762,8 +762,8 @@ pt-app content main {
   outline: none;
   border-radius: 5px;
   color: #c3bfbf;
-  background-color: #212529;
-  border: 1px solid #555;
+  background-color: #1e1f22;
+  border: 1px solid #0000;
 
 }
 .tb-search-group .input_search{
@@ -779,7 +779,7 @@ pt-app content main {
   outline: none;
 }
 .tb-search-group:has(.input_search:active, .input_search:focus) {
-  border-color: #aaa;
+  border-color: #5865f2;
 }
 .form-switch-ui .form-check-input{
   outline: 0;
@@ -828,6 +828,10 @@ pt-app content main {
 .section-name {
   font-weight: 700;
   font-size: 13px;
+}
+
+tbody tr {
+    height: 70px;
 }
 
 /* ========== 响应式设计 ========== */

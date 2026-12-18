@@ -163,7 +163,7 @@
                 <form class="dropdown-menu p-4 location-select-form" onsubmit="return false">
                   <div class="mb-3">
                     <label for="localCity" class="form-label">城市</label>
-                    <input v-model="virtual_pagination.param.location" type="text" class="form-control" id="localCity">
+                    <input v-model="virtual_pagination.param.location" type="text" class="inputDefault" id="localCity" autocomplete="off">
                   </div>
                   <button v-preventreclick @click="retrieveCellProductGridV"  type="submit" id="btn_local_confirm" class="btn btn-dark">确定</button>
                 </form>
@@ -202,14 +202,12 @@
                 <form class="dropdown-menu  p-4 budget-filter-form" onsubmit="return false">
                   <div class="row g-3">
                     <div class="col-6 input-wrapper">
-                      <label for="input_budget_min" class="form-label">最小预算</label>
-                      <input v-model="virtual_pagination.param.budgetMin" type="text" min="1" max="50000" step="1" class="form-control" id="input_budget_min" @input="transformInputNumberV($event)" autocomplete="off">
-                      <i>￥</i>
+                      <label for="input_budget_min" class="form-label">最小预算（元）</label>
+                      <input v-model="virtual_pagination.param.budgetMin" type="text" min="1" max="50000" step="1" class="inputDefault" id="input_budget_min" @input="transformInputNumberV($event)" autocomplete="off">
                     </div>
                     <div class="col-6 input-wrapper">
-                      <label for="input_budget_max" class="form-label">最大预算</label>
-                      <input  v-model="virtual_pagination.param.budgetMax" type="text" min="1" max="50000" step="1" class="form-control" id="input_budget_max" @input="transformInputNumberV($event)" autocomplete="off">
-                      <i>￥</i>
+                      <label for="input_budget_max" class="form-label">最大预算（元）</label>
+                      <input  v-model="virtual_pagination.param.budgetMax" type="text" min="1" max="50000" step="1" class="inputDefault" id="input_budget_max" @input="transformInputNumberV($event)" autocomplete="off">
                     </div>
                   </div>
                   <div class="row g-3 pb-4">

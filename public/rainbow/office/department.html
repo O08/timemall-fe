@@ -10,8 +10,6 @@
     <title>部门配置</title>
     <script src="/common/javascripts/avif-webp.min.js"></script>
 
-    <link rel="stylesheet" href="/common/stylesheets/style.scss">
-
     <link rel="stylesheet" href="/rainbow/office/stylesheets/office.scss">
     <link rel="stylesheet" href="/rainbow/office/stylesheets/department.scss">
 
@@ -20,8 +18,8 @@
 </head>
 <body>
   <micro-app id="app" v-cloak>
-    <main class="d-flex flex-row">
-      <div class="offcanvas-xxl offcanvas-start" tabindex="-1" id="mcSidebar" aria-labelledby="mcSidebarOffcanvasLabel">
+    <main class="d-flex">
+      <div class="offcanvas-md offcanvas-start" tabindex="-1" id="mcSidebar" aria-labelledby="mcSidebarOffcanvasLabel">
         <col-nav-main>
           <nav>
             <a :href="'/'+oasisHandle">
@@ -50,9 +48,9 @@
       <col-content>
 
         <header>
-          <div class="d-flex justify-content-between p-3 text-white">
+          <div class="d-flex h-100 justify-content-between px-3 text-white">
             <div class="d-flex align-items-center logo">
-              <a href="#" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+              <a href="#" class="d-flex align-items-center mb-0 text-white text-decoration-none">
                 <div class="align-middle">
                   <h2 class="my-0">后勤中心</h2>
                 </div>
@@ -74,39 +72,28 @@
 
             <div class="content-core-box">
   
-  
-              <div class="feature-title">
-                部门配置
+              <div class="page-header-monolith">
+                <div class="title-wrapper"><span class="title-anchor"></span>
+                  <h1 class="main-heading">部门配置</h1>
+                </div>
+                <p class="header-description">对工作任务进行分工、分组和协调合作。 </p>
+                <div class="header-divider"></div>
               </div>
-  
-              <div class="employee-filter">
-                <div class="search-widget">
-                  <div id="nav-searchform">
-                    <div class="nav-search-btn">
+
+              <div class="filter-bar">
+
+                <button v-preventreclick @click="showNewEmployeeModalV" class="btn btn-blv-primary"><i class="bi bi-plus"></i> 录入部门</button>
+               
+                <!-- top search -->
+                <top-search class="section-top-serach">
+                  <div class="input-group input-normal-search">
+                    <input v-model="departmentList_pagination.param.q" @keyup.enter.native="searchDepartmentV"  class="form-control top-search-input" type="text" placeholder="搜索..." aria-label="Search">
+                    <button v-preventreclick  @click="searchDepartmentV" class="btn btn-outline-secondary input-group-search-btn" type="button">
                       <i class="bi bi-search"></i>
-                    </div>
-                    <div class="nav-search-content">
-                      <input v-model="departmentList_pagination.param.q" @keyup.enter.native="searchDepartmentV" 
-                        class="nav-search-input" type="text" autocomplete="off" maxlength="100" placeholder="搜索">
-                    </div>
+                    </button>
                   </div>
-  
-  
-                </div>
-  
-  
-                <div class="right-pannel">
-  
-  
-                  <button v-preventreclick @click="showNewEmployeeModalV" class="btn-save" type="button">
-                    <div class="btn-content d-flex align-items-center justify-content-center">
-                      录入部门
-                    </div>
-                  </button>
-  
-                </div>
-  
-  
+                </top-search>
+
               </div>
   
               <div class="employees-box mt-4">
@@ -114,7 +101,7 @@
   
                 <div class="table-responsive">
                   <div class="table-wrp">
-                    <table class="table fresh-ui-table table-sm  table-hover align-middle">
+                    <table class="table table-borderless table-hover table-sm  table-hover align-middle">
                       <thead>
                         <tr>
                           <th class="col-option"></th>
@@ -151,7 +138,7 @@
                         </tr>
                       </tbody>
                     </table>
-                    <nav v-if="departmentList_pagination.pages>1 && !!departmentList_pagination.paging" aria-label="Page navigation" class="millstone-pagination">
+                    <nav v-if="departmentList_pagination.initialized && !departmentList_pagination.loading && !!departmentList_pagination.paging" aria-label="Page navigation" class="millstone-pagination">
                       <ul class="pagination pagination-lg pagination-dark  border-0">
                         <li class="page-item" v-preventreclick @click="pagePre(departmentList_pagination)">
                           <a class="page-link" aria-label="Previous">
@@ -171,7 +158,7 @@
                     <div v-if="departmentList_pagination.initialized && !departmentList_pagination.loading && departmentList_pagination.records.length==0" class="not-found-resource"><img
                         src="https://d13-content.oss-cn-hangzhou.aliyuncs.com/common/image/not-found-result.png"
                         alt="bluvarri-service-not-found">
-                      <h4>未找到结果</h4>
+                      <h4>熬了个熬，未找到相关数据~</h4>
                     </div>
                   </div>
                 </div>
@@ -209,13 +196,13 @@
               <div class="modal-footer d-flex justify-content-between border-0">
 
                 <button v-preventreclick @click="closeNewDepartmentModalV" type="button"
-                  class="btn btn-outline-secondary fresh-ui-btn">
+                  class="btn btn-action-cancel fresh-ui-btn">
                   <div class="contents">取消</div>
                 </button>
 
                 <button  v-preventreclick @click="establishDepartmentV"
                   :class="{'disabled': !newDepartmentObj.title}"
-                 type="button" class="btn btn-primary fresh-ui-btn">添加</button>
+                 type="button" class="btn btn-action-submit fresh-ui-btn">添加</button>
 
               </div>
 
@@ -261,13 +248,13 @@
               <div class="modal-footer d-flex justify-content-between border-0">
 
                 <button v-preventreclick @click="closeEditDepartmentModalV" type="button"
-                  class="btn btn-outline-secondary fresh-ui-btn">
+                  class="btn btn-action-cancel fresh-ui-btn">
                   <div class="contents">取消</div>
                 </button>
 
                 <button  v-preventreclick @click="changeDepartmentV" type="button"
                 :class="{'disabled': !editDepartmentObj.title  || !btn_ctl.editDepartmentModal_already_change}"
-                 class="btn btn-primary fresh-ui-btn">提交</button>
+                 class="btn btn-action-submit fresh-ui-btn">提交</button>
 
               </div>
 

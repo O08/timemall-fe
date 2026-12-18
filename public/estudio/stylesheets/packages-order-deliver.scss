@@ -66,12 +66,12 @@ body::-webkit-scrollbar {
   height: calc(100vh - 142px);
   overflow-y: auto;
   overflow-x: hidden;
-  background-color: #18181b;
+  background-color: #121312;
 }
 
 .plan-info-container {
-  padding-left: 2rem;
-  padding-right: 2rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 .opt_item_container {
@@ -207,17 +207,17 @@ pt-app content main {
 
 
 :root {
-  --background: #18181b;
+  --background: #1e1e1e;
   --foreground: #fafafa;
-  --card: #18181b;
+  --card: #1e1e1e;
   --card-foreground: #fafafa;
   --primary: #fafafa;
-  --primary-foreground: #18181b;
+  --primary-foreground: #1e1e1e;
   --secondary: #27272a;
   --secondary-foreground: #fafafa;
   --muted: #27272a;
   --muted-foreground: #a1a1aa;
-  --border: #3f3f46;
+  --border: #ffffff0f;
   --accent: #27272a;
   --accent-foreground: #fafafa;
 }
@@ -229,13 +229,12 @@ pt-app content main {
   gap: 1rem;
   background-color: #18181b;
   padding: 1rem;
-  border-top: 1px solid #3f3f46;
+  border-top: 1px solid #ffffff0f;
 
 
   /* Record Card */
   .record-card {
     background-color: var(--card);
-    border: 1px solid var(--border);
     border-radius: 0.75rem;
     padding: 1rem;
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -289,7 +288,7 @@ pt-app content main {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    background-color: rgba(39, 39, 42, 0.2);
+    background-color: #0d0d0d;
     border: 1px solid rgba(63, 63, 70, 0.5);
     border-radius: 0.5rem;
     padding: 0.875rem 1rem;
@@ -381,7 +380,7 @@ pt-app content main {
   .status-container {
     display: flex;
     align-items: center;
-    background-color: rgba(39, 39, 42, 0.2);
+    background-color: #0d0d0d;
     border: 1px solid rgba(63, 63, 70, 0.5);
     border-radius: 0.5rem;
     padding: 0.875rem 1rem;
@@ -440,7 +439,7 @@ pt-app content main {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    background-color: rgba(39, 39, 42, 0.2);
+    background-color: #0d0d0d;
     border: 1px solid rgba(63, 63, 70, 0.5);
     border-radius: 0.5rem;
     padding: 0.875rem 1rem;
@@ -495,7 +494,7 @@ pt-app content main {
   .remark-content {
     color: rgba(250, 250, 250, 0.7);
     line-height: 1.6;
-    background-color: rgba(39, 39, 42, 0.2);
+    background-color: #0d0d0d;
     border: 1px solid rgba(63, 63, 70, 0.5);
     border-radius: 0.5rem;
     padding: 1rem;
@@ -528,9 +527,8 @@ pt-app content main {
 }
   /* Service Header */
   .service-header {
-    background: linear-gradient(to bottom, rgba(24, 24, 27, 0.9), rgba(24, 24, 27, 0.6));
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 1rem;
+    background: #1e1e1e;
+    border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
@@ -610,8 +608,7 @@ pt-app content main {
 
 .package-card {
     position: relative;
-    background: linear-gradient(to bottom, #18181b, rgba(24, 24, 27, 0.95));
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #1e1e1e;
     border-radius: 1rem;
     overflow: hidden;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
@@ -619,7 +616,6 @@ pt-app content main {
 
 .package-header {
     position: relative;
-    background: linear-gradient(to bottom right, #18181b, rgba(24, 24, 27, 0.9), rgba(24, 24, 27, 0.8));
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     padding: 1.25rem 1.5rem;
 }
@@ -688,7 +684,7 @@ pt-app content main {
 
 .content-box {
     padding: 1rem;
-    background-color: rgba(39, 39, 42, 0.3);
+    background-color: #0d0d0d;
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 0.75rem;
 }
@@ -748,11 +744,8 @@ pt-app content main {
     .service-row, .provider-row {
         padding: 1rem 1.5rem;
     }
-    .service-header {
-        border-radius: 1rem;
-    }
-    .package-card {
-        border-radius: 1rem;
+    .service-header,.package-card {
+        border-radius: 8px;
     }
     .label-text {
         min-width: 5rem;

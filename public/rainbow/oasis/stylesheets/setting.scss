@@ -768,23 +768,37 @@ img[alt] {
   }
   
 
-@media only screen and (min-width: 1400px) {
+@media only screen and (min-width: 1024px) {
     header{
         display: none;
     }
+    body{
+      --container-width: 1000px;
+      --gutter-x: max(16px, calc((100vw - var(--container-width)) / 2));
+    }
+    .page-container{
+      display: grid;
+      grid-template-columns: calc(200px + var(--gutter-x)) minmax(0, 1fr);
+      grid-template-areas: "sidebar main";
+    }
     col-content{
-        width: calc(100% - 400px);
+        width: 100%;
         position: relative;
     }
-    col-nav-main,.offcanvas-xxl.offcanvas-start  {
-        width: 400px;
+    .offcanvas-lg.offcanvas-start  {
+        width: 100%;
+        background-color: #141414 !important;
     }
     col-nav-main{
-        padding-left: 200px;
+       width: 200px;
+       margin-right: 0;
+       margin-left: var(--gutter-x);
     }
     .content-container {
-        padding: 100px 40px ;
-        padding-right: 200px;
+        padding: 120px 12px 100px 24px;
+        max-width: 800px;
+        margin-left: 0;
+        margin-right: var(--gutter-x);
         width: 100%;
         height: 100dvh;
         overflow-y: scroll;
@@ -809,7 +823,7 @@ img[alt] {
     }
    
 }
-@media only screen and (max-width: 1399.98px) {
+@media only screen and (max-width: 1023.98px) {
     header{
         height: 56px;
         padding-left: 20px;
@@ -819,7 +833,11 @@ img[alt] {
         font-size: 16px;
     }
     .content-container{
-        min-height: calc(100dvh - 56px);
+      height: calc(100dvh - 56px);
+      overflow-y: auto;
+    }
+    .offcanvas-lg.offcanvas-start{
+        width: 280px;
     }
 }
 
@@ -1052,13 +1070,20 @@ img[alt] {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: calc(100% - 46px);
-  min-height: 36px; /* 锁定高度，防止布局跳动 */
+  align-items: flex-start;
+  flex: 1;               
+  min-width: 0;           
+  min-height: 36px;  
 }
 
 /* 社区名称：电影感字间距收缩定格（Tracking-in） */
 .tribe-setting__head-title {
-  display: block;
+  display: block;        
+  max-width: 100%;
+  overflow: hidden;      
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
   min-height: 22px;
   line-height: 22px;
   color: #ffffff;

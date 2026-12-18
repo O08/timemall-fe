@@ -69,7 +69,7 @@ export default function render(jsonResult) {
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f9fafb; padding: 10px; border-radius: 8px; margin-bottom: 14px; font-size: 12px;">
             <div style="color: #4b5563;">💰 单价: <strong style="color: #111827; font-family: monospace;">${price}</strong></div>
             <div style="color: #4b5563;">📈 销售额: <strong style="color: #111827; font-family: monospace;">${totalSales}</strong></div>
-            <div style="color: #4b5563;">🔥 特约销量: <strong style="color: #111827;">${product.cellSaleVolume || '0'}</strong></div>
+            <div style="color: #4b5563;">🔥 技能销量: <strong style="color: #111827;">${product.cellSaleVolume || '0'}</strong></div>
             <div style="color: #4b5563;">📊 单品销量: <strong style="color: #111827;">${product.planSaleVolume || '0'}</strong></div>
             <div style="color: #4b5563;">👀 浏览量: <strong style="color: #111827; font-family: monospace;">${product.views || '0'}</strong></div>
             <div style="color: #4b5563;">带货达人: <strong style="color: #111827;">${product.influencers || '0'} 人</strong></div>

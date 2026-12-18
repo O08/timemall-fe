@@ -11,8 +11,6 @@
   <title>工资条</title>
   <script src="/common/javascripts/avif-webp.min.js"></script>
 
-  <link rel="stylesheet" href="/common/stylesheets/style.scss">
-
 
   <link rel="stylesheet" href="/rainbow/office/stylesheets/office.scss">
   <link rel="stylesheet" href="/rainbow/office/stylesheets/salary-stripe.scss">
@@ -459,13 +457,13 @@
                 <div class="modal-footer d-flex justify-content-between border-0">
 
                   <button v-preventreclick @click="closeEditEmployeeBenefitModalV" type="button"
-                    class="btn btn-outline-secondary fresh-ui-btn">
+                    class="btn btn-action-cancel fresh-ui-btn">
                     <div class="contents">取消</div>
                   </button>
 
                   <button  v-preventreclick  @click="editEmployeeBenefitV" type="button"
                   :class="{'disabled': !validateEditBenefitFormCanSaveV()}"
-                   class="btn btn-primary fresh-ui-btn">提交</button>
+                   class="btn btn-action-submit fresh-ui-btn">提交</button>
 
                 </div>
 
@@ -513,13 +511,13 @@
                   <div class="modal-footer d-flex justify-content-between border-0">
   
                     <button v-preventreclick @click="closeConfigCompensationModalV" type="button"
-                      class="btn btn-outline-secondary fresh-ui-btn">
+                      class="btn btn-action-cancel fresh-ui-btn">
                       <div class="contents">取消</div>
                     </button>
   
                     <button  v-preventreclick @click="addOneCompensationItemV" type="button"
                     :class="{'disabled': !validateNewCompensationItemFormV()}"
-                     class="btn btn-primary fresh-ui-btn">添加</button>
+                     class="btn btn-action-submit fresh-ui-btn">添加</button>
   
                   </div>
   

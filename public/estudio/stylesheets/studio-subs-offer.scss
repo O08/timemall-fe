@@ -211,7 +211,15 @@ body::-webkit-scrollbar {
 }
 
 .main-content-container {
-  min-width: 1000px;
+  min-width: 680px;
+}
+.table, .empty-content-block {
+    min-width: 1500px;
+}
+@media (max-width: 767px)  {
+  .main-content-container.full{
+    min-width: 1500px;
+  }
 }
 
 .table .dropdown-toggle:after {
