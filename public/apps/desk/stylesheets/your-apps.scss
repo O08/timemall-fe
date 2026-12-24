@@ -17,36 +17,89 @@
   .avif .obj-banner-container{
     background-image: url("/rainbow/images/blue-gold-splattered-paint-min.avif");
   }
-  .Search-Button-Placeholder{
-      font-size: 1rem;
-      color: #757a81;
-  }
-  .section-top-serach{
-    max-width: 800px;
-    min-width: 200px;
-    width: calc(100% - 100px);
-  }
-  .search{
-    box-shadow: 0 0 40px rgba(51, 51, 51, .1);
-    display: flex;
-    font-weight: 500;
-    justify-content: space-between;
   
-  }
+/* ── 搜索组件容器 ── */
+.section-top-serach {
+  max-width: 800px;
+  min-width: 200px;
+  width: calc(100% - 100px);
+  margin: 0;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  font-weight: 500;
+  justify-content: space-between;
   
-  .search input{
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 4px 24px rgba(0, 0, 0, 0.65), 
+    0 16px 56px rgba(0, 0, 0, 0.8);
   
-    height: 50px;
-    text-indent: 25px;
-    padding-right: 2.3rem;
-  }
+  background: transparent;
   
-  .search input:focus{
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   
-    box-shadow: none;
-    border: 4px solid rgba(222, 151, 246, 0.673);;
+  border-radius: 8px; 
+  padding: 1px; 
+}
+
+.search input {
+  width: 100%;
+  height: 48px;
+   padding-right: 3rem;
+  padding-left: 12px;
   
-  }
+  background: #111;
+  
+  border: 1px solid #3f4248;
+  border-radius: 4px;
+  
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.95rem;
+  color: #e4e4e7;
+  outline: none;
+  box-shadow: none !important;
+
+  caret-color: #a1a1aa; 
+  
+  transition: 
+    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease;
+}
+
+.search input::placeholder {
+  color: #52525b; 
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+
+.search input:focus {
+  color: #e4e4e7; 
+  background: rgba(0, 0, 0, 0.4); 
+  border-color: #de97f6ac; 
+}
+
+.Search-Icon-Container {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Search-Icon path {
+  stroke: #3f3f46;
+  stroke-width: 1.8px; 
+  transition: stroke 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
   .ms-n5 {
       margin-left: -60px;
       padding-right: 0.75rem;
@@ -210,7 +263,7 @@
     color: #61666d;
   }
   .not-found-resource h4{
-    font-size: 20px;
+    font-size: 15px;
     line-height: 1.25;
     font-weight: 600;
     margin-bottom: 8px;

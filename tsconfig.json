@@ -9,7 +9,8 @@
     "public/rainbow/shared/**/*",
     "public/rainbow/spa-mini/**/*",
     "public/rainbow/spa-portal/**/*",
-    "public/rainbow/spa-chat/**/*"
+    "public/rainbow/spa-chat/**/*",
+    "public/rainbow/spa-tribe/**/*"
 
   ]
 }

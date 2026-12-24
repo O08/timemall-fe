@@ -66,6 +66,19 @@ app.get(['/messages', '/messages/:friendId'], (req, res) => {
   res.sendFile(path.join(__dirname, "dist/rainbow/spa-chat/index.html"))
 })
 
+app.get('/rainbow/oasis/home', (req, res) => {
+  res.sendFile(__dirname + '/dist/rainbow/spa-tribe/index.html');
+});
+
+app.get('/:hd/channel/:chn', (req, res) => {
+  res.sendFile(__dirname+"/dist"+"/rainbow/spa-tribe/index.html")        //设置/ 下访问文件位置
+})
+// match @blv.hub suffix for oasis handle mapping
+app.get( /.*@blv\.hub$/, (req, res) => {
+  res.sendFile(__dirname+"/dist"+"/rainbow/spa-tribe/index.html")        //设置/ 下访问文件位置
+})
+
+
 app.get('/',(req,res)=>{
   res.sendFile(__dirname+"/dist"+"/index.html")        //设置/ 下访问文件位置
 });
@@ -133,10 +146,6 @@ app.get('/program/:id', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/epod/program.html")        //设置/ 下访问文件位置
 })
 
-app.get('/rainbow/oasis', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/oasis/home.html")        //设置/ 下访问文件位置
-})
-
 app.get('/mall/virtual/:item', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/mall/virtual-item.html")        //设置/ 下访问文件位置
 })
@@ -201,9 +210,6 @@ app.get('/rainbow/discovery-partner/:bid', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/discovery-partner.html")        //设置/ 下访问文件位置
 })
 
-app.get('/:hd/channel/:chn', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/oasis/mini.html")        //设置/ 下访问文件位置
-})
 app.get('/:hd/membership', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/oasis/membership.html")        //设置/ 下访问文件位置
 })
@@ -288,11 +294,6 @@ app.get( /.*@blv\.bi$/, (req, res) => {
 // match @blv.me suffix for brand bio mapping
 app.get( /.*@blv\.me$/, (req, res) => {
   res.sendFile(__dirname+"/dist"+"/mall/digital-business-card.html")        //设置/ 下访问文件位置
-})
-
-// match @blv.hub suffix for oasis handle mapping
-app.get( /.*@blv\.hub$/, (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/oasis/home.html")        //设置/ 下访问文件位置
 })
 
 

@@ -20,8 +20,15 @@ micro-app{
     border-radius: 2px;
     font-size: 15px;
     min-height: 32px;
+    max-height: 300px;
     cursor: text;
     margin-bottom: 0;
+    overflow: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; 
+    &::-webkit-scrollbar{
+      display: none; 
+    }
 }
 
   [contenteditable="true"]:empty:before {

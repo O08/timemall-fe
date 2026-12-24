@@ -233,8 +233,6 @@ micro-app{
 .mode-video .vidoe-thumbnail{
   border-radius: 12px;
   height: 100%;
-  margin-left: auto;
-  margin-right: auto;
   overflow: hidden;
   display: block;
 }
@@ -325,6 +323,30 @@ micro-app{
   user-select: none;
 }
 // mode art
+.mode-art, .mode-music{
+  display: grid;
+  gap: 0.5rem; 
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  @media (max-width: 576px) {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+}
+.mode-film, .mode-book{
+  display: grid;
+  gap: 0.75rem; 
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  @media (max-width: 576px) {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+}
+.mode-video, .mode-design{
+  display: grid;
+  gap: 1rem; 
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  @media (max-width: 576px) {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
 .mode-art .art-box{
  position: relative;
 }
@@ -731,8 +753,10 @@ color: #5865f2;
 }
 
 .video-footer .dropdown-menu{
-   min-width: 160px;
+  min-width: 160px;
   background-color: #4e5058;
+  padding-left: 8px;
+  padding-right: 8px;
 }
 .video-footer .dropdown-toggle{
   box-shadow: none;
@@ -748,9 +772,10 @@ color: #5865f2;
 
 .video-footer .del_post:hover{
   background-color: #2d2c2ce6;
+  border-radius: 4px;
 }
 .video-footer .del_post {
-padding: .25rem 1.25rem ;
+padding: .25rem;
 
 }
 
@@ -809,7 +834,7 @@ padding: .25rem 1.25rem ;
   color: #61666d;
 }
 .not-found-resource h4{
-  font-size: 20px;
+  font-size: 15px;
   line-height: 1.25;
   font-weight: 600;
   margin-bottom: 8px;

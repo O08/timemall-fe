@@ -111,8 +111,30 @@ export const oasisApi = {
   },
 
   // 财务、快捷链接与权益
-  topUptoOasis(amount: number, oasisId: string) {
+  topUptoOasis(amount: string | number, oasisId: string) {
     return axios.post<ApiResponse>('/api/v1/team/top_up_to_oasis', { amount, oasisId });
+  },
+
+  adminWithdraw(amount: number | string, oasisId: string) {
+    return axios.put<ApiResponse>('/api/v1/team/oasis/admin_withdraw', {
+      amount,
+      oasisId
+    });
+  },
+  getBrandPointInOasis(oasisId: string, brandId: string) {
+    return axios.get<ApiResponse>(
+      `/api/v1/team/point_in_oasis?oasisId=${oasisId}&brandId=${brandId}`
+    );
+  },
+
+  collectAccount(amount: number | string, oasisId: string) {
+    return axios.put<ApiResponse>('/api/v1/team/oasis/collect_account', {
+      amount,
+      oasisId
+    });
+  },
+  unfollowOasis(oasisId: string) {
+    return axios.delete<ApiResponse>(`/api/v1/team/oasis/unfollow?oasisId=${oasisId}`);
   },
 
   retrieveOasisFinInfo(oasisId: string) {

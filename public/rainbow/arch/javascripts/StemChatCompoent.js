@@ -182,10 +182,23 @@ export default function StemChatCompoent(config) {
         });
       },
       sendMarkUpTextMessageV(){
-        const msg = document.querySelector(".chat-input").innerHTML;
-        const msgText = document.querySelector(".chat-input").textContent;
-        if(!chatSetting.rtcChannel || !msgText || !msgText.trim()){
-          return ;
+        const inputEl = document.querySelector(".chat-input");
+        const msgText = inputEl.textContent;
+        const msg = inputEl.innerHTML;
+        const MAX_TEXT_LENGTH = 1000;
+        const MAX_HTML_LENGTH = 1199;
+
+        if (!chatSetting.rtcChannel || !msgText || !msgText.trim()) {
+          return;
+        }
+
+        if (msgText.trim().length > MAX_TEXT_LENGTH) {
+          customAlert.alert(`发送内容不能超过 ${MAX_TEXT_LENGTH} 字，当前已输入 ${msgText.trim().length} 字`);
+          return;
+        }
+        if (msg.length > MAX_HTML_LENGTH) {
+          customAlert.alert("消息内容过多，请精简后再发送");
+          return;
         }
         sendMarkUpTextMessage(chatSetting).then(response=>{
           if(response.data.code==200){

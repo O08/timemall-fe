@@ -650,7 +650,7 @@ div,button{
 }
 
 .not-found-resource h4 {
-    font-size: 20px;
+    font-size: 15px;
     line-height: 1.25;
     font-weight: 600;
     margin-bottom: 8px;
@@ -765,6 +765,14 @@ div,button{
     padding-right: 8px;
 
   
+  }
+}
+.feeds-grid{
+  display: grid;
+  gap: 1rem; 
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  @media (max-width: 576px) {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
 }
 

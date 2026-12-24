@@ -431,7 +431,7 @@ a {
 }
 
 .not-found-resource h4 {
-  font-size: 20px;
+  font-size: 15px;
   line-height: 1.25;
   font-weight: 600;
   margin-bottom: 8px;
@@ -785,4 +785,30 @@ a {
   }
 
 
+}
+
+
+.product-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 992px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1400px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+
+@media (max-width: 576px) {
+   .product-grid {
+    grid-template-columns: 1fr;
+  }
 }
