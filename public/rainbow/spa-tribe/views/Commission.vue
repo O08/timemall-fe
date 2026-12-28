@@ -1,22 +1,331 @@
-#auditTaskModal .modal-body p,
-#acceptTaskModal .modal-body p {
-  white-space: pre-wrap;
-  word-break: break-all;
-  min-height: 30px;
-  font-size: 16px;
-  line-height: 1.875;
-  margin-bottom: 20px;
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { useOasisStore } from '../stores/oasis.store';
+import { useCommissionStore } from '../stores/commission.store';
+import { useDocumentTitle } from '../../shared/composables/useDocumentTitle';
+import { useAlert } from '../../shared/composables/useAlert';
+import { COMMISSION_TAG_LABEL,  type CommissionItem } from '../types/commission.types';
+import TribeHero from './TribeHero.vue';
+import CommissionModals from '../components/CommissionModals.vue';
+import { CommissionTag } from '../../shared/constants/tm.constant';
+import { vThrottleClick } from '../../shared/directives/throttleClick';
+
+
+
+const route = useRoute();
+const oasisStore = useOasisStore();
+const commissionStore = useCommissionStore();
+const { showAlert } = useAlert();
+
+const modalsRef = ref<InstanceType<typeof CommissionModals> | null>(null);
+
+const activeHandle = computed(
+  () => oasisStore.announce?.handle || String(route.params.oasisHandle ?? '')
+);
+
+useDocumentTitle(() =>
+  oasisStore.announce?.title ? `${oasisStore.announce.title} - 委托` : undefined
+);
+
+const filterOptions = [
+  { value: '1', label: '我已接收' },
+  { value: '2', label: '最近7天' },
+  { value: '3', label: '最近1天' }
+];
+
+const statusOptions = [
+  { value: CommissionTag.CREATED, label: '待审核' },
+  { value: CommissionTag.ADD_TO_NEED_POOL, label: '派发中' },
+  { value: CommissionTag.ACCEPT, label: '履约中' },
+  { value: CommissionTag.FINISH, label: '已交付' },
+  { value: CommissionTag.ABOLISH, label: '已废除' }
+];
+
+const sortOptions = [
+  { value: '1', label: '最新发布' },
+  { value: '2', label: '更早发布' }
+];
+
+const currentFilterLabel = computed(
+  () => filterOptions.find((item) => item.value === commissionStore.pagination.param.filter)?.label || ''
+);
+
+const currentStatusLabel = computed(
+  () => statusOptions.find((item) => item.value === commissionStore.pagination.param.tag)?.label || ''
+);
+
+const currentSortLabel = computed(
+  () => sortOptions.find((item) => item.value === commissionStore.pagination.param.sort)?.label || ''
+);
+
+function canAccept(record: CommissionItem): boolean {
+  return (
+    !oasisStore.isInitiator &&
+    (record.tag === CommissionTag.ADD_TO_NEED_POOL ||
+      record.tag === CommissionTag.FIND_NEW_SUPPLIER)
+  );
+}
+
+function canEdit(record: CommissionItem): boolean {
+  return (
+    oasisStore.isInitiator &&
+    (record.tag === CommissionTag.CREATED ||
+      record.tag === CommissionTag.ADD_TO_NEED_POOL ||
+      record.tag === CommissionTag.FIND_NEW_SUPPLIER)
+  );
+}
+
+function canAudit(record: CommissionItem): boolean {
+  return oasisStore.isInitiator && record.tag === CommissionTag.CREATED;
+}
+
+function canDelete(record: CommissionItem): boolean {
+  return oasisStore.isInitiator && record.tag === CommissionTag.ABOLISH;
 }
 
 
-/* ===== 委托页面卡片式设计 ===== */
+function explainTag(tag: string = ''): string {
+  return COMMISSION_TAG_LABEL[tag] ?? '未知';
+}
 
-/* 工具栏 */
+async function handleDeleteCard(id: string): Promise<void> {
+  try {
+    const data = await commissionStore.deleteCommission(id);
+    if (data.code !== 200) {
+      showAlert(`操作失败，请检查网络、查阅异常信息或联系技术支持。异常信息：${data.message || '未知错误'}`);
+    }
+  } catch (err) {
+    showAlert(
+      `操作失败，请检查网络、查阅异常信息或联系技术支持。异常信息：${
+        err instanceof Error ? err.message : String(err)
+      }`
+    );
+  }
+}
+
+// Watch oasisId readiness or tribe switch to initialize commission list
+watch(
+  () => oasisStore.oasisId,
+  (id) => {
+    if (id) {
+      commissionStore.initList();
+    }
+  },
+  { immediate: true }
+);
+</script>
+
+<template>
+  <TribeHero />
+
+  <div class="commission-toolbar">
+    <div class="toolbar-left">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input v-model.trim="commissionStore.pagination.param.q" type="text" placeholder="搜索任务..." @keyup.enter="commissionStore.searchByKeyword()" />
+      </div>
+
+      <div class="filter-group">
+        <!-- Advanced Filter -->
+        <div class="dropdown">
+          <button class="filter-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-funnel"></i>
+            <span>{{ currentFilterLabel || '高级筛选' }}</span>
+            <i class="bi bi-chevron-down filter-arrow"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li v-for="item in filterOptions" :key="item.value">
+              <div class="dropdown-item" :class="{ selected: commissionStore.pagination.param.filter === item.value }" @click="commissionStore.applyFilter(item.value)">
+                <i class="bi bi-check2"></i>{{ item.label }}
+              </div>
+            </li>
+            <template v-if="commissionStore.pagination.param.filter">
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <div class="dropdown-item clear-filter" @click="commissionStore.applyFilter('')">
+                  <i class="bi bi-x-lg"></i>清除
+                </div>
+              </li>
+            </template>
+          </ul>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="dropdown">
+          <button class="filter-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-filter-circle"></i>
+            <span>{{ currentStatusLabel || '状态' }}</span>
+            <i class="bi bi-chevron-down filter-arrow"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li v-for="item in statusOptions" :key="item.value">
+              <div class="dropdown-item" :class="{ selected: commissionStore.pagination.param.tag === item.value }"
+                @click="commissionStore.applyStatusTag(item.value)">
+                <i class="bi bi-check2"></i>{{ item.label }}
+              </div>
+            </li>
+            <template v-if="commissionStore.pagination.param.tag">
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <div class="dropdown-item clear-filter" @click="commissionStore.applyStatusTag('')">
+                  <i class="bi bi-x-lg"></i>清除
+                </div>
+              </li>
+            </template>
+          </ul>
+        </div>
+
+        <!-- Sort Filter -->
+        <div class="dropdown">
+          <button class="filter-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-arrow-down-up"></i>
+            <span>{{ currentSortLabel || '排序' }}</span>
+            <i class="bi bi-chevron-down filter-arrow"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li v-for="item in sortOptions" :key="item.value">
+              <div class="dropdown-item" :class="{ selected: commissionStore.pagination.param.sort === item.value }"
+                @click="commissionStore.applySort(item.value)">
+                <i class="bi bi-check2"></i>{{ item.label }}
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-create-commission" @click="modalsRef?.openAddModal()">
+      <i class="bi bi-plus-lg"></i>
+      <span>发布委托</span>
+    </button>
+  </div>
+
+  <!--  Commission Card List -->
+  <div class="commission-list">
+    <div v-for="(record, index) in commissionStore.pagination.records" :key="record.id"
+      class="commission-card" :class="`card-status-${record.tag}`" :style="{ '--delay': `${(index % commissionStore.pagination.size) * 0.05}s` }">
+      <div class="card-accent"></div>
+      <div class="card-content">
+        <div class="card-header">
+          <div class="header-left">
+            <span class="status-badge" :class="`status-${record.tag}`">
+              <span class="status-dot"></span>
+              <span class="status-text">{{ explainTag(record.tag) }}</span>
+            </span>
+          </div>
+          <div class="header-right">
+            <div class="bonus-tag">
+              
+              <div class="bonus-info">
+                <div class="bonus-label">
+                  <span class="bonus-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gem preview-icon"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg>
+                  </span>
+                  <span>佣金</span>
+                </div>
+                <div class="bonus-value">
+                  <span class="currency-symbol">¥</span>{{ Number(record.bonus).toFixed(0) }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a :href="`/${activeHandle}/task/${record.id}`" class="card-title">
+          <span class="title-text">{{ record.title }}</span>
+          <i class="bi bi-arrow-up-right title-arrow"></i>
+        </a>
+
+        <div class="card-footer">
+          <div class="footer-meta">
+            <div class="meta-avatar">
+              <span class="avatar-letter">{{ record.founderName?.charAt(0) || 'U' }}</span>
+            </div>
+            <div class="meta-text">
+              <span class="meta-author">{{ record.founderName }}</span>
+              <span class="meta-date">
+                <i class="bi bi-clock"></i>
+                {{ record.addDate }}
+              </span>
+            </div>
+            <span v-if="record.workerName" class="meta-worker">
+              <i class="bi bi-arrow-right-short"></i>
+              <span class="worker-badge">
+                <i class="bi bi-person-check"></i>
+                {{ record.workerName }}
+              </span>
+            </span>
+          </div>
+
+          <div class="card-actions">
+            <button v-if="canAccept(record)" type="button" class="action-btn accept" @click="modalsRef?.openAcceptModal(record)">
+              <i class="bi bi-file-earmark-plus"></i>
+              <span class="action-tooltip">接取任务</span>
+            </button>
+            <button v-if="canEdit(record)" type="button" class="action-btn edit" @click="modalsRef?.openEditModal(record)">
+              <i class="bi bi-pencil"></i>
+              <span class="action-tooltip">编辑</span>
+            </button>
+            <button v-if="canAudit(record)" type="button" class="action-btn audit" @click="modalsRef?.openAuditModal(record)">
+              <i class="bi bi-shield-shaded"></i>
+              <span class="action-tooltip">审核</span>
+            </button>
+            <button v-if="canDelete(record)" type="button" class="action-btn delete" v-throttle-click="()=>handleDeleteCard(record.id)">
+              <i class="bi bi-trash3"></i>
+              <span class="action-tooltip">删除</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div v-if="!commissionStore.pagination.loading && commissionStore.pagination.records.length === 0" class="commission-empty" >
+      <div class="empty-visual">
+        <div class="empty-circle"></div>
+        <div class="empty-ring"></div>
+        <i class="bi bi-inbox"></i>
+      </div>
+      <h3>暂无委托</h3>
+      <p>未找到相关委托任务</p>
+      <button type="button" class="btn-empty-create" @click="modalsRef?.openAddModal()">
+        <i class="bi bi-plus-lg"></i> 立即发布
+      </button>
+    </div>
+  </div>
+
+  <!-- Load More -->
+  <div v-if="commissionStore.pagination.records.length > 0" class="commission-load-more">
+    <button v-if="commissionStore.hasMore || commissionStore.pagination.loading" @click="commissionStore.loadMore()" type="button" class="btn-load-more"  :disabled="commissionStore.pagination.loading">
+      <template v-if="commissionStore.pagination.loading">
+        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        <span>加载中...</span>
+      </template>
+      <template v-else>
+        <span>加载更多</span>
+        <span class="load-more-count">
+          ({{ commissionStore.pagination.records.length }} / {{ commissionStore.total }})
+        </span>
+        <i class="bi bi-chevron-down"></i>
+      </template>
+    </button>
+
+    <div v-else class="no-more-tip">
+        已经到底，没有更多数据了～
+    </div>
+  </div>
+
+  <CommissionModals ref="modalsRef" />
+</template>
+
+<style scoped lang="scss">
+/* ===== Toolbar ===== */
 .commission-toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 24px;
+  padding: 24px;
   gap: 16px;
   flex-wrap: wrap;
 }
@@ -37,7 +346,8 @@
   border-radius: 8px;
   padding: 0 12px;
   min-width: 200px;
-  max-width: 280px;
+  max-width: 347px;
+  width: 100%;
   transition: border-color 0.2s, box-shadow 0.2s;
 
   &:focus-within {
@@ -110,12 +420,11 @@
     transition: transform 0.2s, color 0.2s;
   }
 
-  &[aria-expanded="true"] .filter-arrow {
+  &[aria-expanded='true'] .filter-arrow {
     transform: rotate(180deg);
   }
 }
 
-/* 下拉菜单 */
 .dropdown-menu-dark {
   background: #1f1f1f;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -124,6 +433,10 @@
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
   min-width: 160px;
   margin-top: 6px !important;
+
+  li:not(:first-child) .dropdown-item {
+    margin-top: 2px;
+  }
 
   .dropdown-item {
     display: flex;
@@ -200,7 +513,7 @@
   }
 }
 
-/* 委托卡片列表 */
+/* ===== Card List ===== */
 .commission-list {
   padding: 16px 24px 24px;
   display: flex;
@@ -261,7 +574,6 @@
     opacity: 0;
     transform: translateY(16px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -287,10 +599,8 @@
   }
 }
 
-/* 不同状态的左侧彩色条 */
 .card-status-1 .card-accent {
   background: linear-gradient(180deg, #fbbf24, #f59e0b);
-
   &::after {
     background: #fbbf24;
   }
@@ -298,7 +608,6 @@
 
 .card-status-2 .card-accent {
   background: linear-gradient(180deg, #3b82f6, #2563eb);
-
   &::after {
     background: #3b82f6;
   }
@@ -306,7 +615,6 @@
 
 .card-status-4 .card-accent {
   background: linear-gradient(180deg, #22c55e, #16a34a);
-
   &::after {
     background: #22c55e;
   }
@@ -314,7 +622,6 @@
 
 .card-status-5 .card-accent {
   background: linear-gradient(180deg, #6b7280, #4b5563);
-
   &::after {
     background: #6b7280;
   }
@@ -322,7 +629,6 @@
 
 .card-status-6 .card-accent {
   background: linear-gradient(180deg, #8b5cf6, #7c3aed);
-
   &::after {
     background: #8b5cf6;
   }
@@ -330,7 +636,6 @@
 
 .card-status-7 .card-accent {
   background: linear-gradient(180deg, #06b6d4, #0891b2);
-
   &::after {
     background: #06b6d4;
   }
@@ -383,13 +688,11 @@
 }
 
 @keyframes pulse-dot {
-
   0%,
   100% {
     opacity: 1;
     transform: scale(1);
   }
-
   50% {
     opacity: 0.6;
     transform: scale(0.85);
@@ -427,49 +730,49 @@
 }
 
 .bonus-tag {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px 8px 10px;
-  background: rgba(234, 179, 8, 0.08);
-  border: 1px solid rgba(234, 179, 8, 0.15);
-  border-radius: 14px;
+  padding: 5px 8px;
+  background: #2d2c2ce6;
+  border-radius: 6px;
 
   .bonus-icon {
-    width: 32px;
-    height: 32px;
+    width: 14px;
+    height: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #fbbf24, #f59e0b);
     border-radius: 10px;
-
-    i {
-      font-size: 16px;
-      color: #1a1a1a;
-    }
+    color: #71717a;
   }
 
   .bonus-info {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    align-items: center;
+    gap: 2px;
   }
 
   .bonus-label {
-    font-size: 10px;
+    font-size: 12px;
     color: #71717a;
     text-transform: uppercase;
     letter-spacing: 0.08em;
+    display: flex;
+    gap: 4px;
   }
 
   .bonus-value {
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 800;
     color: #fbbf24;
     line-height: 1.1;
     font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
     letter-spacing: -0.02em;
+  }
+  .currency-symbol {
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 2px;
+    opacity: 0.9;
   }
 }
 
@@ -487,6 +790,7 @@
   .title-text {
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     word-break: break-all;
@@ -684,7 +988,7 @@
   }
 }
 
-/* 空状态 */
+/* ===== Empty State ===== */
 .commission-empty {
   display: flex;
   flex-direction: column;
@@ -735,19 +1039,16 @@
   from {
     transform: rotate(0deg);
   }
-
   to {
     transform: rotate(360deg);
   }
 }
 
 @keyframes floatIcon {
-
   0%,
   100% {
     transform: translateY(0);
   }
-
   50% {
     transform: translateY(-8px);
   }
@@ -790,55 +1091,10 @@
   }
 }
 
-/* 分页 */
-.commission-pagination {
-  display: flex;
-  justify-content: center;
-  padding: 24px;
-
-  .pagination {
-    display: flex;
-    gap: 6px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .page-item {
-    .page-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      background: #1a1a1a;
-      border: 1px solid #333;
-      border-radius: 8px;
-      color: #adb5bd;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-decoration: none;
-
-      &:hover {
-        background: #252525;
-        border-color: #444;
-        color: #fff;
-      }
-    }
-
-    &.active .page-link {
-      background: var(--bs-primary);
-      border-color: var(--bs-primary);
-      color: #fff;
-    }
-  }
-}
-
-/* 响应式 */
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
   .commission-toolbar {
-    padding: 12px 16px;
+    padding: 24px 16px;
     flex-direction: column;
     align-items: stretch;
   }
@@ -885,24 +1141,6 @@
     gap: 12px;
   }
 
-  .bonus-tag {
-    padding: 6px 10px 6px 8px;
-
-    .bonus-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-
-      i {
-        font-size: 14px;
-      }
-    }
-
-    .bonus-value {
-      font-size: 16px;
-    }
-  }
-
   .card-title {
     font-size: 15px;
 
@@ -924,16 +1162,6 @@
     gap: 8px;
   }
 
-  .meta-avatar {
-    border-radius: 4px;
-    width: 20px;
-    height: 20px;
-
-    .avatar-letter {
-      font-size: 12px;
-    }
-  }
-
   .card-actions {
     align-self: flex-end;
   }
@@ -953,646 +1181,76 @@
   }
 }
 
-/* ===== 模态框样式 ===== */
-@keyframes modalSlideIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes iconPop {
-  0% {
-    transform: scale(0);
-  }
-
-  50% {
-    transform: scale(1.15);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.commission-modal {
-  &.show .modal-dialog {
-    animation: modalSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .modal-content {
-    background: linear-gradient(180deg, #1e1e1e 0%, #171717 100%);
-    border: 1px solid #2a2a2a;
-    border-radius: 24px;
-    box-shadow:
-      0 25px 80px rgba(0, 0, 0, 0.5),
-      0 0 0 1px rgba(255, 255, 255, 0.03) inset;
-    overflow: hidden;
-  }
-
-  .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 28px 32px 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    background: linear-gradient(180deg, #222 0%, transparent 100%);
-  }
-
-  .modal-header-content {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-  }
-
-  .modal-icon {
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 16px;
-    animation: iconPop 0.4s ease 0.1s backwards;
-    position: relative;
-
-    &::before {
-      content: '';
-      position: absolute;
-      inset: -3px;
-      border-radius: 19px;
-      opacity: 0.3;
-      filter: blur(8px);
-      z-index: -1;
-    }
-
-    i {
-      font-size: 24px;
-      color: #fff;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
-    }
-
-    &.add {
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-
-      &::before {
-        background: #3b82f6;
-      }
-    }
-
-    &.audit {
-      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-
-      &::before {
-        background: #8b5cf6;
-      }
-    }
-
-    &.accept {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-
-      &::before {
-        background: #22c55e;
-      }
-    }
-
-    &.edit {
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
-
-      &::before {
-        background: #3b82f6;
-      }
-    }
-  }
-
-  .modal-header-text {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .modal-title {
-    font-size: 20px;
-    font-weight: 600;
-    color: #fff;
-    margin: 0;
-    letter-spacing: -0.01em;
-  }
-
-  .modal-subtitle {
-    font-size: 13px;
-    color: #71717a;
-    margin: 0;
-  }
-
-  .btn-modal-close {
-    width: 38px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    color: #71717a;
-    cursor: pointer;
-    transition: all 0.2s;
-
-    i {
-      font-size: 16px;
-    }
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.15);
-      color: #fff;
-      transform: rotate(90deg);
-    }
-  }
-
-  .modal-body {
-    padding: 32px;
-    max-height: 60vh;
-    overflow-y: auto;
-
-    &::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background: #333;
-      border-radius: 3px;
-
-      &:hover {
-        background: #444;
-      }
-    }
-  }
-
-  .modal-footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 24px 32px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(0, 0, 0, 0.2);
-  }
-}
-
-/* 表单组件 */
-.form-group {
-  margin-bottom: 28px;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-}
-
-.form-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #e4e4e7;
-
-  i {
-    font-size: 16px;
-    color: #71717a;
-    transition: color 0.2s;
-  }
-
-  &:has(+ .form-input:focus),
-  &:has(+ .bonus-input-wrapper:focus-within) {
-    color: #fff;
-
-    i {
-      color: #3b82f6;
-    }
-  }
-}
-
-.form-input {
-  width: 100%;
-  padding: 16px 18px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  color: #fff;
-  font-size: 15px;
-  line-height: 1.6;
-  resize: vertical;
-  transition: all 0.25s ease;
-
-  &::placeholder {
-    color: #52525b;
-  }
-
-  &:hover:not(:focus) {
-    border-color: rgba(255, 255, 255, 0.18);
-    background: rgba(0, 0, 0, 0.35);
-  }
-
-  &:focus {
-    outline: none;
-    border-color: #3b82f6;
-    background: rgba(59, 130, 246, 0.08);
-    box-shadow:
-      0 0 0 4px rgba(59, 130, 246, 0.12),
-      0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-}
-
-.form-hint {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-  font-size: 12px;
-  color: #71717a;
-
-  &::before {
-    content: '💡';
-    font-size: 11px;
-  }
-}
-
-.bonus-input-wrapper {
-  display: flex;
-  align-items: center;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: all 0.25s ease;
-
-  &:hover:not(:focus-within) {
-    border-color: rgba(255, 255, 255, 0.18);
-  }
-
-  &:focus-within {
-    border-color: #eab308;
-    background: rgba(234, 179, 8, 0.06);
-    box-shadow:
-      0 0 0 4px rgba(234, 179, 8, 0.1),
-      0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-
-  .bonus-prefix {
-    padding: 16px 0 16px 18px;
-    font-size: 22px;
-    font-weight: 700;
-    color: #eab308;
-    transition: transform 0.2s;
-  }
-
-  &:focus-within .bonus-prefix {
-    transform: scale(1.1);
-  }
-
-  .bonus-input {
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    padding-left: 8px;
-    font-size: 22px;
-    font-weight: 700;
-    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
-    letter-spacing: 0.02em;
-
-    &:focus {
-      box-shadow: none;
-      background: transparent;
-    }
-
-    &::placeholder {
-      color: #404040;
-    }
-  }
-}
-
-/* 信息卡片 */
-.info-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  padding: 0;
-  overflow: hidden;
-}
-
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 22px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  transition: background 0.2s;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.02);
-  }
-
-  &:last-child {
-    border-bottom: none;
-  }
-
-  &.vertical {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-
-    &:hover {
-      background: transparent;
-    }
-  }
-}
-
-.info-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: #71717a;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-
-  &::before {
-    content: '';
-    width: 3px;
-    height: 14px;
-    background: #3b82f6;
-    border-radius: 2px;
-  }
-}
-
-.info-value {
-  font-size: 15px;
-  color: #e4e4e7;
-
-  &.title {
-    font-weight: 600;
-    font-size: 16px;
-    color: #fff;
-    text-align: left;
-    flex: 1;
-    margin-left: 24px;
-    line-height: 1.5;
-    word-break: break-all;
-  }
-
-  &.bonus {
-    font-size: 28px;
-    font-weight: 800;
-    color: #eab308;
-    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
-    letter-spacing: -0.02em;
-    text-shadow: 0 0 20px rgba(234, 179, 8, 0.3);
-  }
-
-  &.sow {
-    width: 100%;
-    max-height: 220px;
-    overflow-y: auto;
-    font-size: 14px;
-    line-height: 1.8;
-    color: #a1a1aa;
-    white-space: pre-wrap;
-    word-break: break-word;
-    padding: 16px;
-    background: rgba(0, 0, 0, 0.25);
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.04);
-
-    &::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background: #333;
-      border-radius: 3px;
-    }
-  }
-}
-
-/* 模态框按钮 */
-@keyframes btnShine {
-  0% {
-    left: -100%;
-  }
-
-  100% {
-    left: 100%;
-  }
-}
-
-.btn-modal-primary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px 28px;
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
-  border: none;
-  border-radius: 12px;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: none;
-  }
-
-  &:hover:not(.disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
-
-    &::before {
-      animation: btnShine 0.5s ease;
-    }
-  }
-
-  &:active:not(.disabled) {
-    transform: translateY(0);
-  }
-
-  &.disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    background: #3f3f46;
-    pointer-events: none;
-  }
-}
-
-.btn-modal-success {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px 28px;
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  border: none;
-  border-radius: 12px;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  }
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.4);
-
-    &::before {
-      animation: btnShine 0.5s ease;
-    }
-  }
-
-  &:active {
-    transform: translateY(0);
-  }
-}
-
-.btn-modal-danger {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px 28px;
-  background: transparent;
-  border: 1px solid rgba(239, 68, 68, 0.5);
-  border-radius: 12px;
-  color: #ef4444;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
-
-  &:hover {
-    background: rgba(239, 68, 68, 0.12);
-    border-color: #ef4444;
-    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.15);
-  }
-}
-
-.btn-modal-cancel {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px 28px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  color: #a1a1aa;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.25s ease;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.18);
-    color: #fff;
-  }
-}
-
-/* 模态框响应式 */
 @media (max-width: 576px) {
   .filter-btn span {
     display: none;
   }
-  .commission-modal {
-    .modal-content {
-      border-radius: 16px 16px 0 0;
-    }
+}
+// load more
+.commission-load-more {
+  display: flex;
+  justify-content: center;
+  padding: 8px 24px 32px;
+}
 
-    .modal-header {
-      padding: 20px;
-    }
+.btn-load-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 220px;
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #e4e4e7;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
 
-    .modal-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-
-      i {
-        font-size: 18px;
-      }
-    }
-
-    .modal-title {
-      font-size: 16px;
-    }
-
-    .modal-body {
-      padding: 20px;
-    }
-
-    .modal-footer {
-      padding: 16px 20px;
-      flex-direction: column-reverse;
-
-      button {
-        width: 100%;
-        justify-content: center;
-      }
-    }
+  &:hover:not(:disabled) {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: #60a5fa;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   }
 
-  .info-row {
-    &:not(.vertical) {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 
-    .info-value.title {
-      text-align: left;
-      margin-left: 0;
-    }
+  .load-more-count {
+    font-size: 12px;
+    color: #71717a;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  }
+
+  i {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover:not(:disabled) i {
+    transform: translateY(2px);
   }
 }
+
+.no-more-tip {
+  font-size: 13px;
+  color: #52525b;
+  padding: 8px 0;
+}
+
+@media (max-width: 768px) {
+  .commission-load-more {
+    padding: 8px 16px 24px;
+  }
+
+  .btn-load-more {
+    width: 100%;
+  }
+}
+</style>

@@ -198,17 +198,26 @@
     minute: '2-digit',
     hour12: false
   });
-  
-  export function renderDateInChina(dateStr: string | number | Date, daysOffset: number | string = 0): string {
+  const MS_PER_DAY = 24 * 60 * 60 * 1000;
+  export function renderDateInChina(dateStr: string, daysOffset: number = 0): string {
+
     if (!dateStr) return '';
-    const date = new Date(dateStr);
-    if (Number.isNaN(date.getTime())) return '';
+    const timestamp = Date.parse(dateStr);
+    if (Number.isNaN(timestamp)) return '';
   
-    const offset = parseInt(String(daysOffset), 10);
-    if (!Number.isNaN(offset) && offset !== 0) {
-      date.setDate(date.getDate() + offset);
-    }
-    return dateFormatter.format(date);
+    const offsetDays = Number.isFinite(daysOffset) ? Math.trunc(daysOffset) : 0;
+
+    const targetDate = new Date(timestamp + offsetDays * MS_PER_DAY);
+
+    return dateFormatter.format(targetDate);
+  }
+
+  export function formatAmount(val: number | string | null | undefined): string {
+    if (val === null || val === undefined || val === '') return '0';
+    const num = Number(val);
+    if (Number.isNaN(num)) return String(val);
+    // Number 转换会自动去掉 .00 以及末尾多余的 0（如 1.00 -> "1", 19.90 -> "19.9", 19.99 -> "19.99"）
+    return String(num);
   }
   
   export function renderDateToDayInChina(dateStr: string | number | Date): string {
@@ -236,7 +245,7 @@
     return `${xc}天后`;
   }
   
-  export function formatTime(date: string | number | Date): string | undefined {
+  export function formatTime(date: string): string | undefined {
     if (!date) return undefined;
     const diff = Date.now() - new Date(date).getTime();
   

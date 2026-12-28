@@ -70,6 +70,22 @@ app.get('/rainbow/oasis/home', (req, res) => {
   res.sendFile(__dirname + '/dist/rainbow/spa-tribe/index.html');
 });
 
+app.get('/:hd/commission', (req, res) => {
+  res.sendFile(__dirname+"/dist"+"/rainbow/spa-tribe/index.html")        //设置/ 下访问文件位置
+})
+
+app.get('/:hd/metrics', (req, res) => {
+  res.sendFile(__dirname+"/dist"+"/rainbow/spa-tribe/index.html")        //设置/ 下访问文件位置
+})
+
+app.get('/:hd/metrics/contributors', (req, res) => {
+  res.sendFile(__dirname+"/dist"+"/rainbow/spa-tribe/index.html")        //设置/ 下访问文件位置
+})
+
+app.get('/:hd/metrics/membership-order', (req, res) => {
+  res.sendFile(__dirname+"/dist"+"/rainbow/spa-tribe/index.html")        //设置/ 下访问文件位置
+})
+
 app.get('/:hd/channel/:chn', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/spa-tribe/index.html")        //设置/ 下访问文件位置
 })
@@ -212,20 +228,6 @@ app.get('/rainbow/discovery-partner/:bid', (req, res) => {
 
 app.get('/:hd/membership', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/oasis/membership.html")        //设置/ 下访问文件位置
-})
-app.get('/:hd/commission', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/oasis/commission.html")        //设置/ 下访问文件位置
-})
-app.get('/:hd/metrics', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/oasis/value-journey.html")        //设置/ 下访问文件位置
-})
-
-app.get('/:hd/contributes', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/oasis/transparent.html")        //设置/ 下访问文件位置
-})
-
-app.get('/:hd/membership-order', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/oasis/membership-order.html")        //设置/ 下访问文件位置
 })
 
 app.get('/:hd/task/:id', (req, res) => {

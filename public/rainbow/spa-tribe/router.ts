@@ -3,18 +3,23 @@ import { setupAuthGuard } from '../shared/router/guards';
 import ChannelView from './views/Channel.vue';
 import HomeView from './views/Home.vue';
 import TribePageView from './views/TribePageView.vue';
+import CommissionView from './views/Commission.vue';
+import MetricsView from './views/Metrics.vue';
+import ContributorsView from './views/Contributors.vue';
+import MembershipOrderView from './views/MembershipOrder.vue';
+import MetricPageView from './views/MetricPageView.vue';
 
 
 
 
-
+// subNav 标识在 SubNav中需要激活的入口
 const routes: RouteRecordRaw[] = [
-  // 兼容oasis id 访问场景： /rainbow/oasis/home?oasis_id=xxx（必须写在 /:oasisHandle 之前）
+  // 兼容 oasis id 访问场景：/rainbow/oasis/home?oasis_id=xxx（必须写在 /:oasisHandle 之前）
   {
     path: '/rainbow/oasis/home',
     name: 'TribeHomeLegacy',
     component: HomeView,
-    meta: { requiresAuth: true, title: '部落' }
+    meta: { requiresAuth: true, title: '部落', subNav: 'home' }
   },
   {
     path: '/:oasisHandle',
@@ -22,16 +27,47 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true },
     children: [
       {
-        path: '', 
+        path: '',
         name: 'TribeHome',
         component: HomeView,
-        meta: { title: '部落' }
+        meta: { title: '部落', subNav: 'home' }
       },
       {
-        path: 'channel/:chn', 
+        path: 'channel/:chn',
         name: 'TribeChannel',
         component: ChannelView,
         meta: { title: '频道' }
+      },
+      {
+        path: 'commission',
+        name: 'TribeCommission',
+        component: CommissionView,
+        meta: { title: '委托', subNav: 'home' }
+      },
+      {
+        path: 'metrics',
+        component: MetricPageView, // 有默认子路由的父路由不设 name，避免重名冲突
+        meta: { subNav: 'home' }, // 子路由自动继承 subNav: 'home'
+        children: [
+          {
+            path: '',
+            name: 'TribeMetrics',
+            component: MetricsView,
+            meta: { title: '部落概况' }
+          },
+          {
+            path: 'contributors',
+            name: 'TribeContributors',
+            component: ContributorsView,
+            meta: { title: '活跃成员' }
+          },
+          {
+            path: 'membership-order',
+            name: 'TribeMembershipOrder',
+            component: MembershipOrderView,
+            meta: { title: '会员订阅' }
+          }
+        ]
       }
     ]
   }

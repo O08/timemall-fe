@@ -17,10 +17,14 @@ const activeHandle = computed(
 
 function handleAvatarError(e: Event): void {
   const target = e.target as HTMLImageElement | null;
+  if (oasisStore.announce) {
+    oasisStore.announce.avatar = ''; 
+  }
   if (target) {
     target.src = oasisNavStore.oasisAvatarDefault;
   }
 }
+
 </script>
 
 <template>
@@ -28,6 +32,7 @@ function handleAvatarError(e: Event): void {
     <div class="hero-info">
       <div>
         <img class="oasis-avatar"
+          v-if="announce?.id"
           :src="announce?.avatar || oasisNavStore.oasisAvatarDefault"
           :alt="announce?.title"
           @error.once="handleAvatarError" />
@@ -50,23 +55,17 @@ function handleAvatarError(e: Event): void {
           <span>公告</span>
         </router-link>
 
-        <!-- 如果委托、数据后续也迁入 SPA，可同步替换为 <router-link active-class="active" :to="..."> -->
-        <a
-          class="tab-item"
-          :class="{ active: route.path === `/${activeHandle}/commission` }"
-          :href="`/${activeHandle}/commission`"
-        >
+        <router-link class="tab-item" active-class="active" :to="`/${activeHandle}/commission`">
           <i class="bi bi-stickies"></i>
           <span>委托</span>
-        </a>
-        <a
-          class="tab-item"
-          :class="{ active: route.path === `/${activeHandle}/metrics` }"
-          :href="`/${activeHandle}/metrics`"
-        >
+        </router-link>
+
+        <router-link class="tab-item" active-class="active" :to="`/${activeHandle}/metrics`">
           <i class="bi bi-activity"></i>
           <span>数据</span>
-        </a>
+        </router-link>
+
+
       </nav>
     </div>
   </div>
