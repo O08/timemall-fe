@@ -149,20 +149,6 @@ export const oasisApi = {
     return axios.get<ApiResponse>('/api/v1/team/member', { params: { oasisId, q } });
   },
 
-  fetchMembershipOrders(oasisId: string, q = '') {
-    return axios.get<ApiResponse>('/api/v1/team/membership/open_order/list', {
-      params: { current: 1, size: 100, oasisId, q }
-    });
-  },
-
-  fetchMembershipOrderDetail(orderId: string) {
-    return axios.get<ApiResponse>(`/api/v1/team/membership/open_order/${orderId}/detail`);
-  },
-
-  refundMembershipOrder(dto: { orderId: string; term: string }) {
-    return axios.post<ApiResponse>('/api/v1/team/membership/open_order/refund', dto);
-  },
-
   retrieveOasisFinInfo(oasisId: string) {
     return axios.get<ApiResponse>(`/api/v1/team/oasis_finance_board?oasisId=${oasisId}`);
   },

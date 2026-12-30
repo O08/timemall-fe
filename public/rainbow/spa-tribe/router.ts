@@ -8,6 +8,9 @@ import MetricsView from './views/Metrics.vue';
 import ContributorsView from './views/Contributors.vue';
 import MembershipOrderView from './views/MembershipOrder.vue';
 import MetricPageView from './views/MetricPageView.vue';
+import EquityView from './views/Equity.vue';
+import MembershipView from './views/Membership.vue';
+
 
 
 
@@ -31,6 +34,18 @@ const routes: RouteRecordRaw[] = [
         name: 'TribeHome',
         component: HomeView,
         meta: { title: '部落', subNav: 'home' }
+      },
+      {
+        path: 'equity',
+        name: 'TribeEquity',
+        component: EquityView,
+        meta: { title: '权益赞助', subNav: 'home' }
+      },
+      {
+        path: 'membership',
+        name: 'TribeMembership',
+        component: MembershipView,
+        meta: { title: '订阅会员', subNav: 'home' }  
       },
       {
         path: 'channel/:chn',

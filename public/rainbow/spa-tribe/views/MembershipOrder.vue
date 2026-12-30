@@ -5,7 +5,7 @@ import { useOasisStore } from '../stores/oasis.store';
 import { useUserStore } from '../../shared/stores/user.store';
 import { useDocumentTitle } from '../../shared/composables/useDocumentTitle';
 import { useAlert } from '../../shared/composables/useAlert';
-import { oasisApi } from '../../shared/api/oasis.api';
+import { membershipApi } from '../api/membership.api';
 import { renderDateInChina } from '../../shared/utils/common.util';
 import { OrderStatusEnum } from '../../shared/constants/tm.constant';
 import { vThrottleClick } from '../../shared/directives/throttleClick';
@@ -130,7 +130,7 @@ async function loadOrders(): Promise<void> {
 
   loading.value = true;
   try {
-    const res = await oasisApi.fetchMembershipOrders(id, searchQuery.value);
+    const res = await membershipApi.fetchMembershipOrders(id, searchQuery.value);
     if (res.data.code === 200 && res.data.order) {
       records.value = res.data.order.records ?? [];
     }
@@ -143,7 +143,7 @@ async function openOrderDetail(orderId: string): Promise<void> {
   if (!orderId || submitting.value) return;
   submitting.value = true;
   try {
-    const res = await oasisApi.fetchMembershipOrderDetail(orderId);
+    const res = await membershipApi.fetchMembershipOrderDetail(orderId);
     if (res.data.code === 200 && res.data.order) {
       orderDetail.value = res.data.order;
       detailModal?.show();
@@ -178,7 +178,7 @@ async function submitRefund(): Promise<void> {
   if (!refundForm.term.trim() || submitting.value) return;
   submitting.value = true;
   try {
-    const res = await oasisApi.refundMembershipOrder({
+    const res = await membershipApi.refundMembershipOrder({
       orderId: refundForm.orderId,
       term: refundForm.term.trim()
     });

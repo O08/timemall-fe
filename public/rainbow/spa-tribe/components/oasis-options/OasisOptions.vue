@@ -20,7 +20,6 @@ const emit = defineEmits<{
 const oasisNavStore = useOasisNavStore();
 const userStore = useUserStore();
 
-const menuOpen = ref(false);
 const modalsRef = ref<InstanceType<typeof OasisOptionModals> | null>(null);
 
 const currentBrandId = computed(() => userStore.identity?.brandId ?? '');
@@ -43,29 +42,26 @@ const isJoined = computed(() =>
 
 
 function closeMenuAndRun(action?: () => void): void {
-  menuOpen.value = false;
   action?.();
 }
 </script>
 
 <template>
   <div class="nav-title mt-3">
-    <div class="oasis-more-option-menu dropdown-center">
-      <button type="button" class="btn btn-secondary dropdown-toggle btn-oasis-option"
-        :class="{ show: menuOpen }"
-        :aria-expanded="menuOpen"
-        @click="menuOpen = !menuOpen">
+    <div class="oasis-more-option-menu dropdown">
+      <button type="button" class="btn btn-secondary dropdown-toggle btn-oasis-option" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
         <h3>{{ oasis_announce?.title }}</h3>
         <i class="bi bi-caret-down"></i>
       </button>
 
-      <ul class="dropdown-menu" :class="{ show: menuOpen }">
+      <ul class="dropdown-menu">
         <li>
-          <a class="dropdown-item" :href="subscribeMembershipUrl">
-            <button type="button" class="btn oasis-option">
-              <i class="bi bi-cart me-1"></i> 订阅会员
-            </button>
-          </a>
+          <router-link :to="subscribeMembershipUrl" class="dropdown-item" active-class="link-active">
+            <span class="btn oasis-option">
+              <svg xmlns="http://www.w3.org/2000/svg" class="me-1" width="16" height="16" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" d="m4 6l4 4.5L12 6m-4 7.5l6.5-7l-3.5-4H5l-3.5 4z" stroke-width="1"></path></svg>
+              订阅会员
+            </span>
+          </router-link>
         </li>
 
         <li>
@@ -77,17 +73,18 @@ function closeMenuAndRun(action?: () => void): void {
         </li>
 
         <li>
-          <a class="dropdown-item" :href="equityUrl">
-            <button type="button" class="btn oasis-option">
+          <router-link :to="equityUrl" class="dropdown-item" active-class="link-active">
+            <span class="btn oasis-option">
               <i class="bi bi-moon-stars me-1"></i> 权益赞助
-            </button>
-          </a>
+            </span>
+          </router-link>
         </li>
 
         <li>
           <a class="dropdown-item" @click.prevent="closeMenuAndRun(() => modalsRef?.openCollectAccountModal())">
             <button type="button" class="btn oasis-option">
-              <i class="bi bi-coin me-1"></i> 每日收账
+              <svg  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide me-1 lucide-coins preview-icon"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg>
+              每日收账
             </button>
           </a>
         </li>
@@ -222,8 +219,10 @@ function closeMenuAndRun(action?: () => void): void {
 
 .nav-title .dropdown-menu{
   min-width: 180px;
-  left: .75rem;
-  box-shadow: none;
+  top: 100%;
+  left: 0.75rem;
+  right: auto;
+  margin-top: 2px;
   color: #dbdee1;
   background-color: #1a1a1a;
   box-shadow: 0 0 10px #6d757a;
@@ -262,10 +261,11 @@ function closeMenuAndRun(action?: () => void): void {
 .oasis-option{
   display: flex;
   justify-content: space-between;
-    flex-direction: row-reverse;
-    width: 100%;
+  flex-direction: row-reverse;
+  width: 100%;
+  align-items: center;
 }
-.oasis-option:hover{
+.oasis-more-option-menu .dropdown-item.link-active .oasis-option, .oasis-option:hover{
   background-color: #5865f2;
   color: #fff;
 }

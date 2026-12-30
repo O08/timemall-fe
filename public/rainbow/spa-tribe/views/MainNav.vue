@@ -2,33 +2,22 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Popover } from 'bootstrap';
 import { useOasisNavStore } from '../../shared/stores/oasisNav.store';
-import { useUserStore } from '../../shared/stores/user.store';
 import OasisCommunityDirectory from '../components/OasisCommunityDirectory.vue';
 import { useOasisStore } from '../stores/oasis.store';
+import AccountMenu from '../../shared/components/AccountMenu.vue';
+
 
 const emit = defineEmits<{
   (e: 'open-feedback'): void;
 }>();
 
 const oasisNavStore = useOasisNavStore();
-const userStore = useUserStore();
 const oasisStore = useOasisStore();
 
-const menuOpen = ref(false);
 const navElement = ref<HTMLElement | null>(null);
 const communityDirectoryRef = ref<InstanceType<typeof OasisCommunityDirectory> | null>(null);
 const popovers: Popover[] = [];
 
-const avatarSrc = computed(() => {
-  return (userStore.identity.avatar as string) || userStore.defaultAvatarImage;
-});
-
-function handleAvatarError(e: Event): void {
-  const target = e.target as HTMLImageElement | null;
-  if (target) {
-    target.src = userStore.defaultAvatarImage;
-  }
-}
 
 function handleOasisAvatarError(e: Event): void {
   const target = e.target as HTMLImageElement | null;
@@ -46,7 +35,6 @@ function handleOpenDirectory(): void {
 }
 
 function handleFeedbackClick(): void {
-  menuOpen.value = false;
   emit('open-feedback');
 }
 
@@ -183,43 +171,7 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="nav-item-default nav-gear d-flex align-items-center justify-content-center ms-3">
-        <div class="btn-group">
-          <button type="button" class="btn btn-secondary dropdown-toggle button_user_vue brand-avatar"
-            :class="{ show: menuOpen }"
-            :aria-expanded="menuOpen"
-            @click="menuOpen = !menuOpen">
-            <img :src="avatarSrc" alt="avatar" @error.once="handleAvatarError" />
-          </button>
-
-          <ul class="dropdown-menu dropdown-menu-end dropdown-dark ms-5"
-            :class="{ show: menuOpen }"
-            style="position: fixed; left: 32px; bottom: 24px; z-index: 2000">
-            <li>
-              <a href="/estudio/studio-setting-profile">
-                <button class="dropdown-item" type="button">
-                  <i class="bi bi-person-vcard me-1"></i> 品牌形象
-                </button>
-              </a>
-            </li>
-            <li>
-              <button class="dropdown-item" type="button" @click="userStore.logout()">
-                <i class="bi bi-box-arrow-right me-1"></i> 退出登录
-              </button>
-            </li>
-            <li>
-              <a href="/mall/delete-account">
-                <button class="dropdown-item" type="button">
-                  <i class="bi bi-trash3 me-1"></i> 删除账号
-                </button>
-              </a>
-            </li>
-            <li>
-              <button class="dropdown-item" type="button" @click="handleFeedbackClick">
-                <i class="bi bi-flag me-1"></i> 问题反馈
-              </button>
-            </li>
-          </ul>
-        </div>
+        <AccountMenu @feedback="handleFeedbackClick" />
       </div>
     </div>
 

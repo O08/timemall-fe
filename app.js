@@ -89,6 +89,13 @@ app.get('/:hd/metrics/membership-order', (req, res) => {
 app.get('/:hd/channel/:chn', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/spa-tribe/index.html")        //设置/ 下访问文件位置
 })
+
+app.get('/:hd/equity', (req, res) => {
+  res.sendFile(__dirname+"/dist"+"/rainbow/spa-tribe/index.html")        //设置/ 下访问文件位置
+})
+app.get('/:hd/membership', (req, res) => {
+  res.sendFile(__dirname+"/dist"+"/rainbow/spa-tribe/index.html")        //设置/ 下访问文件位置
+})
 // match @blv.hub suffix for oasis handle mapping
 app.get( /.*@blv\.hub$/, (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/spa-tribe/index.html")        //设置/ 下访问文件位置
@@ -226,9 +233,6 @@ app.get('/rainbow/discovery-partner/:bid', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/discovery-partner.html")        //设置/ 下访问文件位置
 })
 
-app.get('/:hd/membership', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/oasis/membership.html")        //设置/ 下访问文件位置
-})
 
 app.get('/:hd/task/:id', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/arch/commission-ws.html")        //设置/ 下访问文件位置
@@ -274,9 +278,6 @@ app.get('/:hd/setting-change-admin', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/oasis/setting-change-admin.html")        //设置/ 下访问文件位置
 })
 
-app.get('/:hd/equity', (req, res) => {
-  res.sendFile(__dirname+"/dist"+"/rainbow/oasis/equity.html")        //设置/ 下访问文件位置
-})
 app.get('/:hd/setting-equity-register', (req, res) => {
   res.sendFile(__dirname+"/dist"+"/rainbow/oasis/setting-equity-register.html")        //设置/ 下访问文件位置
 })
