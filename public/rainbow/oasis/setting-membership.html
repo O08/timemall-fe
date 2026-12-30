@@ -133,7 +133,7 @@
                       <i class="bi bi-three-dots-vertical"></i>
                     </div>
                   </button>
-                  <ul class="dropdown-menu">
+                  <ul class="dropdown-menu dropdown-dark">
                     <li v-if="oasisTier.status!='2'"><a v-preventreclick @click="onlineTierV(oasisTier.tierId)" class="dropdown-item">上架售卖</a></li>
                     <li v-if="oasisTier.status=='2'"><a v-preventreclick @click="offlineTierV(oasisTier.tierId)" class="dropdown-item">下架套餐</a></li>
                     <li v-if="index>0"><a v-preventreclick @click="changeTierSortV(oasisTier.tierId,'up')" class="dropdown-item">向上移动</a></li>
@@ -166,7 +166,7 @@
           <div v-show="tiers.length==0 && init_finish" class="not-found-resource">
             <img src="https://d13-content.oss-cn-hangzhou.aliyuncs.com/common/image/not-found-result.png"
               alt="bluvarri-service-not-found">
-              <h4>未找到结果</h4>
+              <p>规则说明：一个套餐对应一个身份组，你可以为不同消费能力的部落成员提供差异化的套餐，部落成员购买相应的套餐即可获得对应的内容访问权限。</p>
 
           </div>
 
@@ -374,12 +374,12 @@
         <div class="modal-dialog  modal-dialog-centered modal-dialog-scrollable">
           <div class="modal-content text-color-dark">
             <div class="modal-header">
-              <h1 class="modal-title fs-5">身份组频道访问权限配置</h1>
+              <h1 class="modal-title fs-6">身份组频道访问权限配置</h1>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
 
-              <div style="padding-bottom: 16px; border-bottom: 1px solid #2f2f2f;">
+              <div style="padding-bottom: 16px;">
                 <div class="tb-search">
                   <div class="tb-search-group">
                     <i class="bi bi-search"></i>
@@ -392,7 +392,7 @@
               <form class="channels-container">
 
                 <div v-for="channel in configRoleChannelModalObj.channels" class="channelRow roleRow">
-                  <div class="channelInfo__heading d-flex flex-row justify-content-between">
+                  <div class="channelInfo__heading">
                     <div>{{channel.channelName}}</div>
                     <div class="form-check form-switch form-switch-ui">
                       <input @change="configPermissionV(channel)" true-value="1" false-value="0"
@@ -402,6 +402,14 @@
                 </div>
 
               </form>
+              <div class="channel-config-tip mt-3">
+                <i class="bi bi-info-circle-fill tip-icon"></i>
+                <div class="tip-content">
+                  <span>如需新增频道或调整基础属性，可前往</span>
+                  <a :href="`/${oasisHandle}/channels`" class="tip-link">频道助手</a>
+                  <span>进行配置。</span>
+                </div>
+              </div>
 
             </div>
           </div>

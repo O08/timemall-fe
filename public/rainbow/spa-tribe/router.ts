@@ -22,7 +22,7 @@ const routes: RouteRecordRaw[] = [
     path: '/rainbow/oasis/home',
     name: 'TribeHomeLegacy',
     component: HomeView,
-    meta: { requiresAuth: true, title: '部落', subNav: 'home' }
+    meta: { requiresAuth: true, title: '部落', subNav: 'home', allowBanned: true }
   },
   {
     path: '/:oasisHandle',
@@ -33,7 +33,7 @@ const routes: RouteRecordRaw[] = [
         path: '',
         name: 'TribeHome',
         component: HomeView,
-        meta: { title: '部落', subNav: 'home' }
+        meta: { title: '部落', subNav: 'home', allowBanned: true }
       },
       {
         path: 'equity',

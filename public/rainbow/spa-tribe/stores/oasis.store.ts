@@ -61,6 +61,8 @@ export const useOasisStore = defineStore('oasis', () => {
     return Boolean(currentBrandId && initiatorId && currentBrandId === initiatorId);
   });
 
+  const isBanned = computed(() => announce.value?.mark === '4');
+
   const initiatorRole = computed<boolean>(() => isInitiator.value);
 
   const hasLoaded = computed<boolean>(
@@ -211,6 +213,7 @@ export const useOasisStore = defineStore('oasis', () => {
   }
 
   return {
+    isBanned,
     oasisId,
     oasisHandle,
     announce,

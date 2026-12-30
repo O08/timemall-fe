@@ -399,13 +399,13 @@ td {
     /* 模态框样式增强 */
     .modal-content {
         background: linear-gradient(15deg, #212121, #141414);
-        border: 2px solid #232428;
+        border: 1px solid #232428;
         border-radius: 16px;
         box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     }
 
     .modal-header {
-        border-bottom: 2px solid #475569;
+        border-bottom: 1px solid #475569;
         padding: 1.5rem;
     }
 
@@ -446,7 +446,7 @@ td {
     /* 输入框样式 */
     .form-control {
         background-color: #000;
-        border: 2px solid #232428;
+        border: 1px solid #232428;
         color: #f1f5f9;
         font-weight: 600;
         font-size: 1.125rem;
@@ -582,7 +582,7 @@ td {
     .funding-status {
         border-radius: 12px;
         padding: 1rem;
-        border: 2px solid;
+        border: 1px solid;
     }
 
     .funding-status.sufficient {
@@ -606,7 +606,7 @@ td {
     /* 输入框图标 */
     .input-group-text {
         background-color: #000;
-        border: 2px solid #232428;
+        border: 1px solid #232428;
         color: #c4c9ce;
         font-weight: 600;
     }

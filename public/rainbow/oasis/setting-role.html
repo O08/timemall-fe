@@ -140,7 +140,7 @@
                       <i class="bi bi-three-dots-vertical"></i>
                     </div>
                   </button>
-                  <ul class="dropdown-menu">
+                  <ul class="dropdown-menu dropdown-dark">
                     <li><a v-preventreclick @click="showEditRoleModalV(oasisRole)" class="dropdown-item">编辑身份组</a></li>
                     <li><a v-preventreclick @click="showDeleteFocusModalV(oasisRole)" class="dropdown-item">删除身份组</a></li>
                   </ul>
@@ -183,7 +183,7 @@
           <div class="modal-dialog  modal-dialog-centered modal-dialog-scrollable" style="max-width: 18rem;">
             <div class="modal-content">
               <div class="modal-header d-flex justify-content-center border-0 display-dialog-header-bg">
-                <h1 class="modal-title fs-5">操作提示</h1>
+                <h1 class="modal-title fs-6">操作提示</h1>
               </div>
               <div class="modal-body d-flex justify-content-center border-0 display-dialog-body-bg">
                 <div class="product-feature">
@@ -206,7 +206,7 @@
         <div class="modal-dialog  modal-dialog-centered modal-dialog-scrollable">
           <div class="modal-content text-color-dark">
             <div class="modal-header">
-              <h1 class="modal-title fs-5">新建身份组</h1>
+              <h1 class="modal-title fs-6">新建身份组</h1>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -215,20 +215,21 @@
                 <div class="mt-3">
                   <label for="input[newRole__roleCode]" class="form-label">编码</label>
                   <input  @input="transformInputTextV($event)"  id="input[newRole__roleCode]" v-model="newRole.roleCode" type="text" class="inputDefault"
-                        maxlength="18" autocomplete="off">
+                        maxlength="18" autocomplete="off" placeholder="比如：vip_basic">
                 </div>
                 <div class="mt-3">
                   <label for="input[newRole__roleName]" class="form-label">名称</label>
                   <input id="input[newRole__roleName]" v-model="newRole.roleName" type="text" class="inputDefault"
-                        maxlength="32" autocomplete="off">
+                        maxlength="32" autocomplete="off" placeholder="填写自定义身份权限，比如： Agent 开发交流">
                 </div>
                 <div class="mt-3">
                   <label for="input[newRole__roleDesc]" class="form-label">简介</label>
                   <div class="inputWrapper">
                     <div class="inputMaxLength">
                       <textarea id="input[newRole__roleDesc]" v-model="newRole.roleDesc" type="text" maxlength="200"
-                        rows="3" autocorrect="off" class="inputDefault textAreaDefault"
-                        style="height: 150px;"></textarea>
+                        rows="3" autocorrect="off" class="inputDefault textAreaDefault" style="height: 150px;"
+                        placeholder="身份组备注、目的、定位">
+                      </textarea>
                       <div class="maxLength">{{ (!newRole || !newRole.roleDesc) ? 200 : 200-newRole.roleDesc.length}}
                       </div>
                     </div>
@@ -254,7 +255,7 @@
         <div class="modal-dialog  modal-dialog-centered modal-dialog-scrollable">
           <div class="modal-content text-color-dark">
             <div class="modal-header">
-              <h1 class="modal-title fs-5">编辑身份组</h1>
+              <h1 class="modal-title fs-6">编辑身份组</h1>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -301,12 +302,12 @@
         <div class="modal-dialog  modal-dialog-centered modal-dialog-scrollable">
           <div class="modal-content text-color-dark">
             <div class="modal-header">
-              <h1 class="modal-title fs-5">身份组频道访问权限配置</h1>
+              <h1 class="modal-title fs-6">身份组频道访问权限配置</h1>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
 
-              <div style="padding-bottom: 16px; border-bottom: 1px solid #2f2f2f;">
+              <div style="padding-bottom: 16px;">
                 <div class="tb-search">
                   <div class="tb-search-group">
                     <i class="bi bi-search"></i>
@@ -319,7 +320,7 @@
               <form class="channels-container">
 
                 <div v-for="channel in configRoleChannelModalObj.channels" class="channelRow roleRow">
-                  <div class="channelInfo__heading d-flex flex-row justify-content-between">
+                  <div class="channelInfo__heading">
                     <div>{{channel.channelName}}</div>
                     <div class="form-check form-switch form-switch-ui">
                       <input @change="configPermissionV(channel)" true-value="1" false-value="0"
@@ -329,6 +330,14 @@
                 </div>
 
               </form>
+              <div class="channel-config-tip mt-3">
+                <i class="bi bi-info-circle-fill tip-icon"></i>
+                <div class="tip-content">
+                  <span>如需新增频道或调整基础属性，可前往</span>
+                  <a :href="`/${oasisHandle}/channels`" class="tip-link">频道助手</a>
+                  <span>进行配置。</span>
+                </div>
+              </div>
 
             </div>
           </div>
