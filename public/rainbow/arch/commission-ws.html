@@ -7,7 +7,7 @@
     <meta http-equiv ='content-language' content ='zh-cn'>
 
     <link rel="icon" href="https://bluvarri.com/favicon.png">
-    <title>委托空间</title>
+    <title>委托任务交付</title>
 
     <link rel="stylesheet" href="/common/stylesheets/style.scss">
     <link rel="stylesheet" href="/common/stylesheets/millstone-chat-compoent.scss">
@@ -20,7 +20,7 @@
       <div class="app-container">
         <!-- header nav -->
         <header class="text-white">
-          <div class="d-flex justify-content-between align-items-center hdlayout">
+          <div class="d-flex h-100 justify-content-between align-items-center hdlayout">
 
             <div class="d-flex align-items-center">
               
@@ -175,50 +175,54 @@
         </header>
         <content>
           <main class="content-main">
-            <div class="data-tag">快速访问</div>
-            <div class="nav-tabs-container">
+            
+            <div class="commission-header-wrapper">
+              <nav class="elegant-breadcrumb" aria-label="breadcrumb">
+                <button type="button" onclick="history.back()" class="back-btn" title="返回上一页">
+                  <i class="bi bi-arrow-left"></i>
+                  <span>返回</span>
+                </button>
+                
+                <span class="divider">/</span>
+                
+                <a :href="'/' + commissionDetail.oasisHandle" class="crumb-link">
+                  <i class="bi bi-house-door"></i>
+                  <span>部落主页</span>
+                </a>
+                
+                <span class="divider">/</span>
+                
+                <a :href="'/' + commissionDetail.oasisHandle + '/commission'" class="crumb-link">
+                  <span>委托</span>
+                </a>
+                <span class="divider">/</span>
+                <span class="crumb-current">任务</span>
+              </nav>
 
-              <ul class="nav nav-tabs border-0" id="bubble-tab" role="tablist">
-               
-                <li class="nav-item" role="presentation" style="margin-left: 0;">
-                  <button onclick="history.back()" class="nav-link"><i class="bi bi-arrow-left"></i>返回</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <a class="text-decoration-none" :href="'/'+commissionDetail.oasisHandle+'/commission'">
-                    <button class="nav-link">部落委托</button>
-                  </a>
-                </li>
-                <li class="nav-item" role="presentation">
-                  <a class="text-decoration-none" :href="'/' + commissionDetail.oasisHandle">
-                    <button class="nav-link">部落主页</button>
-                  </a>
-                </li>
-              </ul>
-
+              <div class="elegant-tabs-bar">
+                <ul class="nav" id="tob-tablist" role="tablist">
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="sow-tab" data-bs-toggle="tab" data-bs-target="#sow-tab-pane" type="button" role="tab" aria-controls="sow-tab-pane" aria-selected="true">
+                      <i class="bi bi-briefcase"></i>
+                      <span>任务信息</span>
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="event-tab" data-bs-toggle="tab" data-bs-target="#event-tab-pane" type="button" role="tab" aria-controls="event-tab-pane" aria-selected="false">
+                      <i class="bi bi-chat-dots"></i>
+                      <span>沟通</span>
+                    </button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="deliver-tab" data-bs-toggle="tab" data-bs-target="#deliver-tab-pane" type="button" role="tab" aria-controls="deliver-tab-pane" aria-selected="false">
+                      <i class="bi bi-box-seam"></i>
+                      <span>交付</span>
+                    </button>
+                  </li>
+                </ul>
+              </div>
             </div>
 
-            <div class="nav-tabs-container" style="height: 54px;">
-              <ul class="nav nav-tabs" id="tob-tablist" role="tablist">
-                <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="sow-tab" data-bs-toggle="tab" data-bs-target="#sow-tab-pane" type="button" role="tab" aria-controls="sow-tab-pane" aria-selected="true">
-                  <i class="bi bi-briefcase"></i>
-                  服务内容
-                </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                <button class="nav-link" id="event-tab" data-bs-toggle="tab" data-bs-target="#event-tab-pane" type="button" role="tab" aria-controls="event-tab-pane" aria-selected="true">
-                  <i class="bi bi-chat-dots"></i>
-                  沟通
-                </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                <button class="nav-link" id="deliver-tab" data-bs-toggle="tab" data-bs-target="#deliver-tab-pane" type="button" role="tab" aria-controls="deliver-tab-pane" aria-selected="true">
-                  <i class="bi bi-box-seam"></i>
-                  交付
-                </button>
-                </li>
-              </ul>
-            </div>
 
              <!-- tab content -->
             <div class="tab-content">
@@ -226,6 +230,16 @@
                 <div class="room-msg-panel">
 
                   <div class="room-msg-container">
+
+                    <section v-if="!eventObj?.records?.length" class="conversation-empty" aria-labelledby="conversation-empty-title">
+                      <div class="conversation-empty__content">
+                        <div class="conversation-empty__icon" aria-hidden="true">
+                          <i class="bi bi-chat-dots"></i>
+                        </div>
+                        <h1 id="conversation-empty-title">轻松畅聊</h1>
+                        <p>发送消息后，沟通记录将在此处展示。</p>
+                      </div>
+                    </section>
 
                     <div v-for="(item,i) in eventObj.records" class="event-date">
                       <a class="btn btn-dark tag-collapse-ctl" data-bs-toggle="collapse" :href="'#block_'+i" role="button" :aria-expanded="eventObj.records.length<3 || i > eventObj.records.length-3">
@@ -271,7 +285,7 @@
 
                   <div class="chat-input-wrapper">
                     <div class="input-wrapper">
-                      <textarea @input="autoHeightV($event)" id="twemoji-picker" class="chat-input" placeholder="在这输入消息..."></textarea>
+                      <textarea @input="autoHeightV($event)" id="twemoji-picker" class="chat-input" style="max-height: 200px;" placeholder="在这输入消息..."></textarea>
                     </div>
                     <div class="chat-action-wrapper">
                       <div class="chat-action-option">
@@ -349,7 +363,7 @@
                   <div class="sow-description">
                     <div class="description-header">
                       <i class="bi bi-file-text"></i>
-                      <span>服务说明</span>
+                      <span>任务说明</span>
                     </div>
                     <div class="description-content">
                       <p>{{commissionDetail.sow}}</p>
@@ -365,18 +379,38 @@
                 
                 <div class="deliver-panel-container">
 
-                  <div v-if="commissionDetail.tag==='2' && mpdc__paperDeliver.role==='supplier' && !taskInConfirmIngV()"  class="deliver-panel-header">
-                    <div @click="showAddNewDeliverModalV" class="btn-container">
-                      <div class="package-icon">
-                        <i class="bi bi-file-earmark-plus"></i>
+                  <div v-if="commissionDetail.tag === '2' && mpdc__paperDeliver.role === 'supplier' && !taskInConfirmIngV()"  class="deliver-header-container">
+                    <div class="deliver-panel-header dark-mode">
+                      <div class="header-info">
+                        <div class="title-row">
+                          <span class="status-dot"></span>
+                          <h4 class="header-title">交付管理</h4>
+                        </div>
+                        <p class="header-subtitle">上传最新交付文件供需求方验收</p>
                       </div>
-                      <span class="paper-head">提交新交付</span>
+
+                      <div class="header-actions">
+                        <button type="button" @click="showAddNewDeliverModalV"  class="btn-submit-deliver">
+                          <i class="bi bi-file-earmark-plus"></i>
+                          <span>提交新交付</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
 
-                  <div v-show="isEmptyObjectV(mpdc__paperDeliver.records)" class="content-block">
-                    <span v-if="commissionDetail.tag!='3'">还没有交付记录</span>
+                  <div v-show="isEmptyObjectV(mpdc__paperDeliver.records)" class="empty-state-dark">
+                    <div class="empty-inner">
+                      <svg class="empty-icon" width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+                        <rect x="14" y="10" width="36" height="44" rx="4" fill="#1E2028" stroke="#3E4251" stroke-width="1.5"/>
+                        <path d="M22 22H42M22 30H36M22 38H30" stroke="#52576B" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="44" cy="44" r="10" fill="#16181D" stroke="#4F46E5" stroke-width="1.5"/>
+                        <path d="M44 40V44L46.5 46.5" stroke="#818CF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <h4 class="empty-title">暂无交付记录</h4>
+                      <p class="empty-desc">交付材料提交后，交付记录将在此处展示。</p>
+                    </div>
                   </div>
+
 
                   <!-- role is supplier start -->
                   <div v-if="mpdc__paperDeliver.role==='supplier'" class="deliver-record-container">
@@ -479,18 +513,18 @@
                       </div>
                       
                       <div v-if="!record.msg && record.tag=='1'" class="record-input">
-                        <textarea rows="6" maxlength="600" class="msg-input" placeholder="输入留言..." v-model="record.newMsg"></textarea>
+                        <textarea rows="6" maxlength="600" class="msg-input" placeholder="输入验收说明..." v-model="record.newMsg"></textarea>
                         <button :class="{'disabled': !record.newMsg}" v-preventreclick class="btn-send-inline" @click="leaveMessageV(record)">
                           <i class="bi bi-send"></i>
                         </button>
                       </div>
                      
                       <div v-show="record.tag=='1'" class="record-actions">
-                        <button v-preventreclick @click="revisionPaperDeliverV(record)" class="btn btn-revision">
-                          <i class="bi bi-arrow-repeat"></i>退回修订
+                        <button v-preventreclick @click="revisionPaperDeliverV(record)" class="btn btn-action-cancel">
+                          退回修订
                         </button>
-                        <button v-preventreclick @click="showAcceptDeliverFocusModalV(record)" class="btn btn-accept">
-                          <i class="bi bi-check-circle"></i>接受交付
+                        <button v-preventreclick @click="showAcceptDeliverFocusModalV(record)" class="btn btn-action-submit">
+                          接受交付
                         </button>
                       </div>
                     </div>
@@ -518,7 +552,7 @@
 
         <!-- focus modal -->
       <div class="modal-container">
-        <div class="modal fade" id="focusModal" data-bs-backdrop="static" tabindex="-1">
+        <div class="modal fade focus-modal" id="focusModal" data-bs-backdrop="static" tabindex="-1">
           <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content focus-modal-content">
               <div class="modal-header focus-modal-header">
@@ -610,13 +644,13 @@
                   </form>
                 </div>
                 <div class="modal-footer deliver-modal-footer">
-                  <button @click="closeDeliverPaperModalHandlerV" type="button" class="btn btn-cancel" data-bs-dismiss="modal">
-                    <i class="bi bi-x"></i>取消
+                  <button @click="closeDeliverPaperModalHandlerV" type="button" class="btn btn-action-cancel" data-bs-dismiss="modal">
+                    取消操作
                   </button>
                   <button
                     :class="{'disabled': delieverOrPreviewFileIsEmpty || deliverFileSizeExceeded || previewFileSizeExceeded || uploadingDeliverMaterial}"
-                    v-preventreclick @click="deliverPaperV" type="button" class="btn btn-submit">
-                    <i class="bi bi-send"></i>{{uploadingDeliverMaterial ? '正在上传...' : '提交' }}
+                    v-preventreclick @click="deliverPaperV" type="button" class="btn btn-action-submit">
+                    {{uploadingDeliverMaterial ? '正在上传...' : '提交' }}
                   </button>
                 </div>
               </div>

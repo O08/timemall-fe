@@ -7,7 +7,7 @@
     <meta http-equiv ="content-language" content ="zh-cn">
 
     <link rel="icon" href="https://bluvarri.com/favicon.png">
-    <title>技能商品履约工作空间 - E-Studio</title>
+    <title>技能商品交付 - E-Studio</title>
     <script src="/common/javascripts/avif-webp.min.js"></script>
 
 
@@ -348,8 +348,8 @@
             </ul>
           </div>
           <div>
-            <div class="nav-tabs-container">
-              <ul class="nav nav-tabs  millstone-sub-tab" id="millstone-sub-tablist" role="tablist">
+            <div class="elegant-tabs-bar">
+              <ul class="nav" id="millstone-sub-tablist" role="tablist">
                 <li class="nav-item" role="presentation">
                   <button class="nav-link active" id="stage-tab" data-bs-toggle="tab" data-bs-target="#stage-tab-pane" type="button" role="tab" aria-controls="stage-tab-pane" aria-selected="true">
                     <i class="bi bi-briefcase"></i>
@@ -369,6 +369,16 @@
                 <div class="room-msg-panel">
 
                   <div class="room-msg-container">
+
+                    <section v-if="!eventObj?.records?.length" class="conversation-empty" aria-labelledby="conversation-empty-title">
+                      <div class="conversation-empty__content">
+                        <div class="conversation-empty__icon" aria-hidden="true">
+                          <i class="bi bi-chat-dots"></i>
+                        </div>
+                        <h1 id="conversation-empty-title">轻松畅聊</h1>
+                        <p>发送消息后，沟通记录将在此处展示。</p>
+                      </div>
+                    </section>
 
                     <div v-for="(item,i) in eventObj.records" class="event-date">
                       <a class="btn btn-dark tag-collapse-ctl" data-bs-toggle="collapse" :href="'#block_'+i" role="button" :aria-expanded="eventObj.records.length<3 || i > eventObj.records.length-3">
@@ -483,8 +493,8 @@
                   </div>
 
                   <!-- Service Info -->
-                  <div class="card card-custom my-3 mb-md-4">
-                    <div class="card-body p-3 p-md-4 pt-0">
+                  <div class="card card-custom my-3 mb-md-4 mt-0">
+                    <div class="card-body p-3 p-md-4">
                       <div class="row g-3 g-md-4">
                         <div class="col-12 col-sm-6">
                           <div class="info-box rounded-3 p-3">

@@ -7,7 +7,7 @@
     <meta http-equiv ="content-language" content ="zh-cn">
 
     <link rel="icon" href="https://bluvarri.com/favicon.png">
-    <title>单品工作空间 - E-Studio</title>
+    <title>单品交付 - E-Studio</title>
     <script src="/common/javascripts/avif-webp.min.js"></script>
 
 
@@ -299,12 +299,12 @@
         </aside>
         <main>
           <div class="main-content-container">
-            <div class="nav-tabs-container">
-              <ul class="nav nav-tabs" id="tob-tablist" role="tablist">
+            <div class="elegant-tabs-bar">
+              <ul class="nav" id="tob-tablist" role="tablist">
                 <li class="nav-item" role="presentation">
                   <button class="nav-link active" id="sow-tab" data-bs-toggle="tab" data-bs-target="#sow-tab-pane" type="button" role="tab" aria-controls="sow-tab-pane" aria-selected="true">
                     <i class="bi bi-briefcase"></i>
-                    服务内容
+                    服务信息
                   </button>
                 </li>
                 <li class="nav-item" role="presentation">
@@ -328,7 +328,15 @@
                 <div class="room-msg-panel">
 
                   <div class="room-msg-container">
-
+                    <section v-if="!eventObj?.records?.length" class="conversation-empty" aria-labelledby="conversation-empty-title">
+                      <div class="conversation-empty__content">
+                        <div class="conversation-empty__icon" aria-hidden="true">
+                          <i class="bi bi-chat-dots"></i>
+                        </div>
+                        <h1 id="conversation-empty-title">轻松畅聊</h1>
+                        <p>发送消息后，沟通记录将在此处展示。</p>
+                      </div>
+                    </section>
                     <div v-for="(item,i) in eventObj.records" class="event-date">
                       <a class="btn btn-dark tag-collapse-ctl" data-bs-toggle="collapse" :href="'#block_'+i" role="button" :aria-expanded="eventObj.records.length<3 || i > eventObj.records.length-3">
                         <div class="bi date-tag">{{item.stampDate}}</div>
@@ -638,7 +646,7 @@
             <div class="modal-dialog  modal-dialog-centered modal-dialog-scrollable">
               <div class="modal-content text-color-dark">
                 <div class="modal-header">
-                  <h1 class="modal-title fs-5">准备交付内容</h1>
+                  <h1 class="modal-title fs-6">准备交付内容</h1>
                   <button @click="closeDeliverPaperModalHandlerV"  type="button"  class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">

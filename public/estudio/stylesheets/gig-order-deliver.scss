@@ -1,29 +1,50 @@
-
-  body::-webkit-scrollbar {
+body::-webkit-scrollbar {
     width: 0;
     height: 0;
 }
 
-#millstone-sub-tablist{
-    border-bottom: 1px solid #fff3;
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-  #millstone-sub-tablist .nav-link {
-    font-size: 20px;
-    background-color: unset;
-    color: #a7a7a7;
-    letter-spacing: .1rem;
-    border-top-left-radius: unset;
-    border-top-right-radius: unset;
-    font-weight: 800;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-  }
-  #millstone-sub-tablist  .nav-link.active{
-    color: #fff;
-    background-color: unset;
-  }
+.elegant-tabs-bar {
+  padding-bottom: 12px;
+}
+
+#millstone-sub-tablist {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #141416;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+#millstone-sub-tablist .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #a1a1aa;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#millstone-sub-tablist .nav-link:hover:not(.active) {
+  color: #f4f4f5;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#millstone-sub-tablist .nav-link.active {
+  color: #ffffff;
+  background: #27272a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#millstone-sub-tablist .nav-link.active i {
+  color: #f59e0b;
+}
 
 .room-msg-panel{
   height: calc(100vh - 260px);
@@ -31,8 +52,14 @@
 .room-msg-container {
   height: calc(100% - 93px);
   position: relative;
-  padding: 8px 28px 16px 32px;
+  padding: 8px 16px 16px 16px;
   overflow-y: auto;
+  background-color: #1a1a1a;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+.event-date{
+  padding-left: 0;
 }
 
 pt-app content main {
@@ -56,6 +83,8 @@ pt-app content main {
 .stage-panel-header {
     background-color: #1a1a1a;
     padding-top: 8px;
+    border-radius: 8px;
+    margin-bottom: 16px;
 }
 .opt_item_container {
     text-align: center;
@@ -106,6 +135,8 @@ pt-app content main {
 @media (width <= 576px) {
   .room-msg-container {
     height: calc(100% - 186px);
+    padding-left: 12px;
+    padding-right: 12px;
   }
   pt-app content main {
     margin: 0;
@@ -116,7 +147,7 @@ pt-app content main {
   }
   .room-msg-panel {
     height: calc(100vh - 273px);
-}
+  }
 }
 .empty-icon {
   width: 4rem;
@@ -170,12 +201,6 @@ pt-app content main {
     height: 1px;
     background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
   }
-
-  .main-content {
-    height: calc(100vh - 73px);
-    overflow-y: auto;
-  }
-
   .form-control-dark {
     background-color: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -445,12 +470,6 @@ pt-app content main {
   .notes-box {
     background: linear-gradient(to bottom right, rgba(38, 38, 38, 0.3), transparent);
   }
-
-  .main-content {
-    height: calc(100vh - 73px);
-    overflow-y: auto;
-  }
-
   .btn-primary-custom {
     background-color: #3b82f6;
     border: none;
@@ -509,6 +528,52 @@ pt-app content main {
       display: none;
     }
   }
+}
+
+.conversation-empty {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  text-align: center;
+  height: 100%;
+}
+
+.conversation-empty__content {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.conversation-empty__icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 16px;
+  background: #202127;
+  color: #9b91e8;
+  font-size: 23px;
+}
+
+.conversation-empty h1 {
+  margin: 0 0 6px;
+  color: #dbdee1;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.conversation-empty p {
+  margin: 0;
+  color: #8e929b;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 
