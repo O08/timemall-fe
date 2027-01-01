@@ -52,6 +52,10 @@
     color: #f2f3f5;
     border-radius: 8px !important;
   }
+  .modal-header {
+    border-bottom: 1px solid #3f4248;
+  }
+
 
   // 2. 核心：点击浏览面板（隐藏原生的 input 框，改用实体凹陷面板）
   .click-zone-custom {

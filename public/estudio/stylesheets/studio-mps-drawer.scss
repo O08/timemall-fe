@@ -70,6 +70,9 @@
         background-color: var(--bg-secondary);
         color: var(--text-primary);
     }
+    input::placeholder {
+      color: #52525b; 
+    }
 
 }
 

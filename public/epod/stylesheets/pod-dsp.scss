@@ -233,6 +233,10 @@
 
 #caseMaterialModal {
 
+  .modal-header {
+    border-color: #3f4248;
+  }
+
   // 1. 弹窗主体深色背景
   .modal-content {
     background-color: #313338 !important;
